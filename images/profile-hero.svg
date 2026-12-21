@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#0f213a"/>
+      <stop offset="60%" stop-color="#07101f"/>
+      <stop offset="100%" stop-color="#050a10"/>
+    </radialGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="165" fill="none" stroke="url(#acc)" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.4"/>
+  <!-- Stylized developer silhouette -->
+  <circle cx="200" cy="148" r="52" fill="#0d1a2e" stroke="url(#acc)" stroke-width="2.5"/>
+  <path d="M108 330 C108 258 148 228 200 228 C252 228 292 258 292 330" fill="#0d1a2e" stroke="url(#acc)" stroke-width="2.5"/>
+  <!-- Monogram inside silhouette -->
+  <text x="200" y="160" text-anchor="middle" font-family="monospace" font-weight="800" font-size="34" fill="url(#acc)">PS</text>
+  <!-- Code badge -->
+  <rect x="132" y="272" width="136" height="36" rx="18" fill="#050a10" stroke="#00d4ff" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="200" y="295" text-anchor="middle" font-family="monospace" font-size="13" font-weight="600" fill="#00d4ff">&lt;FullStack /&gt;</text>
+</svg>
