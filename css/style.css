@@ -21,6 +21,7 @@
   --edge: #9a3412;
   --cast: rgb(234 88 12 / .28);
   --shade: 90 40 10;
+  --wrong: #b3122a;
   --gap: clamp(2rem, 5vw, 4.5rem);
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
@@ -48,6 +49,7 @@
   --edge: #a03a0c;
   --cast: rgb(249 115 22 / .3);
   --shade: 0 0 0;
+  --wrong: #ff9a9a;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -198,8 +200,10 @@ section:not(.hero) { padding-block: clamp(4.5rem, 8vw, 7rem); }
 .reach { display: grid; gap: .6rem; margin-top: 2rem; font-size: 1.15rem; font-weight: 550; color: var(--ink); overflow-wrap: anywhere; }
 form { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 48px -30px rgb(var(--shade) / .4); background: var(--bg); color: var(--text); }
 label { display: block; margin-bottom: .3rem; font-weight: 600; color: var(--ink); }
-input, textarea { width: 100%; margin-bottom: 1.1rem; padding: .7rem .85rem; border: 1.5px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+input, textarea { width: 100%; padding: .7rem .85rem; border: 1.5px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
 textarea { resize: vertical; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--wrong); box-shadow: 0 0 0 1px var(--wrong); }
+.error { min-height: 1.45em; margin: .2rem 0 .45rem; font-size: .92rem; line-height: 1.45; color: var(--wrong); }
 .trap { position: absolute; left: -9999px; width: 1px; }
 form .btn:disabled { opacity: .65; cursor: default; }
 .form-note { margin-top: .75rem; font-size: .95rem; }

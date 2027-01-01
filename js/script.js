@@ -18,13 +18,34 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// Each check returns what is wrong in words the visitor can act on, or nothing
+const checks = {
+  name: v => !v ? 'Enter your name.' : !/\p{L}.*\p{L}/u.test(v) ? 'Enter your full name, using letters.' : '',
+  email: v => !v ? 'Enter your email so I can reply.' : !/^[^\s@,;]+@[^\s@.,;]+(\.[^\s@.,;]+)*\.[a-z]{2,}$/i.test(v) ? 'Enter a full email address, like name@example.com.' : '',
+  subject: v => !v ? 'Enter a subject.' : v.length < 3 ? 'Make the subject at least 3 characters.' : '',
+  message: v => !v ? 'Write your message.' : v.length < 10 ? 'Make the message at least 10 characters.' : ''
+};
+function checkField(field) {
+  const problem = checks[field.id](field.value.trim());
+  field.setAttribute('aria-invalid', String(!!problem));
+  document.getElementById(field.id + 'Error').textContent = problem;
+  return !problem;
+}
+const fields = Object.keys(checks).map(id => document.getElementById(id));
+fields.forEach(field => {
+  field.addEventListener('blur', () => { if (field.value) checkField(field); });
+  field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') checkField(field); });
+});
+
 // Web3Forms emails each message to me. Without a key, or if it can't be reached, the visitor's own email app opens instead.
 document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
   const note = document.getElementById('formNote');
   const button = form.querySelector('button');
-  const data = Object.fromEntries(new FormData(form));
+  const wrong = fields.filter(field => !checkField(field));
+  if (wrong.length) { wrong[0].focus(); return; }
+  const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
   if (data.botcheck) return;
   button.disabled = true;
   button.textContent = 'Sending…';
@@ -39,6 +60,7 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
     const result = await reply.json();
     if (!reply.ok || !result.success) throw new Error(result.message);
     form.reset();
+    fields.forEach(field => field.removeAttribute('aria-invalid'));
     note.textContent = "Message sent. Thank you, I'll reply by email.";
   } catch {
     const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);

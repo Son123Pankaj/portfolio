@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Nunito:wght@900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=27" />
+  <link rel="stylesheet" href="css/style.css?v=29" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -182,12 +182,12 @@
           <div class="host host-contact" data-pose="wave"><div class="bubble"><p>📩 That's the tour. I'd love to hear from you.</p><a class="link" href="#home">Back to the start</a></div><div class="scene" data-scene="contact" aria-hidden="true"></div></div>
         </div>
         <!-- data-key: the Web3Forms access key. While it is empty, the form opens the visitor's email app. -->
-        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" data-key="">
-          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required />
-          <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required />
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" data-key="" novalidate>
+          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="nameError" required /><p class="error" id="nameError"></p>
+          <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="emailError" required /><p class="error" id="emailError"></p>
           <input class="trap" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label for="subject">Subject</label><input id="subject" name="subject" required />
-          <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+          <label for="subject">Subject</label><input id="subject" name="subject" maxlength="100" aria-describedby="subjectError" required /><p class="error" id="subjectError"></p>
+          <label for="message">Message</label><textarea id="message" name="message" rows="5" maxlength="3000" aria-describedby="messageError" required></textarea><p class="error" id="messageError"></p>
           <button class="btn" type="submit">Send message</button>
           <p class="form-note" id="formNote" role="status">I'll reply by email.</p>
         </form>
@@ -226,7 +226,7 @@
 </svg></template>
   <a class="to-top" id="toTop" href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
   <div class="inspector" id="inspector" hidden><span></span></div>
-  <script src="js/script.js?v=28"></script>
+  <script src="js/script.js?v=29"></script>
   <script src="js/scene.js?v=28" onerror="drawFlatCharacter()"></script>
 </body>
 </html>
