@@ -1,0 +1,11 @@
+{
+  "name": "pankaj-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=iife --target=es2021 --outfile=js/scene.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}

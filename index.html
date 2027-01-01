@@ -1,781 +1,232 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Pankaj Sharma is a Full-Stack Developer specializing in React.js, React Native, Node.js, Express.js, MySQL, and REST APIs." />
-  <meta name="keywords" content="Pankaj Sharma, Full-Stack Developer, React.js Developer, MERN Stack Developer, Node.js, Express.js, MySQL, Gwalior" />
-  <link rel="icon" type="image/svg+xml" sizes="any" href="images/pankaj.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pankaj Sharma | Full-Stack Developer</title>
-  <meta name="theme-color" content="#0a0a1a" />
+  <meta name="description" content="Pankaj Sharma is a full-stack developer in Gwalior, India, focused on responsive frontends with React and React Native, backed by Node.js, Express and MySQL." />
+  <meta name="theme-color" content="#fffaf3" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Pankaj Sharma | Full-Stack Developer" />
-  <meta property="og:description" content="Full-Stack Developer experienced in React.js, React Native, Node.js, Express.js, MySQL, and REST API integrations." />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
-
-  <!-- AOS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-
-  <!-- Main CSS -->
-  <link rel="stylesheet" href="css/style.css?v=perf-1" />
+  <meta property="og:description" content="Responsive web and mobile apps with React, React Native, Node.js, Express and MySQL." />
+  <script>
+    (function (root) {
+      var theme;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.classList.add('js');
+      root.dataset.theme = theme;
+    })(document.documentElement);
+  </script>
+  <link rel="icon" type="image/svg+xml" href="images/pankaj.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Nunito:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=27" />
 </head>
 <body>
-
-  <!--     PRELOADER     -->
-  <div id="preloader">
-    <div class="preloader-inner">
-      <div class="preloader-logo">
-        <span class="logo-text">&lt;</span>
-        <span class="logo-slash">PS</span>
-        <span class="logo-text">/&gt;</span>
-      </div>
-      <div class="preloader-bar">
-        <div class="preloader-fill"></div>
-      </div>
-      <p class="preloader-label mono">Initializing...</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="nav-name" href="#home">Pankaj Sharma</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav id="navLinks" class="nav-links" aria-label="Main">
+        <a href="#about">Profile</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="inspect-btn" id="inspectBtn" aria-pressed="false" title="Hover over anything to see its size and type">Inspect</button>
+        <a class="btn btn-small" href="resume/Pankaj_Sharma_Resume.pdf" download>Download resume</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="progress"></div>
+  </header>
 
-  <!--     SCROLL PROGRESS     -->
-  <div id="scroll-progress"><div id="scroll-bar"></div></div>
-
-  <!--     NAVBAR     -->
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">
-        <span class="logo-bracket">&lt;</span>Pankaj<span class="logo-bracket">/&gt;</span>
-      </a>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#resume" class="nav-link">Resume</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <i class="fas fa-sun" id="themeIcon"></i>
-        </button>
-        <a href="#contact" class="btn btn-nav">
-          <i class="fas fa-envelope"></i> Let's Talk
-        </a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+  <main id="main">
+    <section class="hero" id="home">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Interfaces that hold up on every screen.</h1>
+          <p class="role"><span class="sr">Full-Stack Developer</span><span id="typed" aria-hidden="true">Full-Stack Developer</span></p>
+          <p class="lead">I'm Pankaj Sharma. I build responsive web and mobile apps with React and React Native, and the Node.js APIs behind them.</p>
+          <div class="actions">
+            <a class="btn" href="#projects">See my projects</a>
+            <a class="btn btn-line" href="resume/Pankaj_Sharma_Resume.pdf" download>Download resume</a>
+          </div>
+        </div>
+        <div class="host host-home" data-pose="wave"><div class="bubble"><p>👋 Hi, I'm Pankaj. Want a quick tour?</p><a class="link" href="#about">Start with my profile</a></div><div class="scene" data-scene="home" aria-hidden="true"></div><p class="on-screen">On the screens: SalesPoints, where I built the mobile app, and my Ahinsa Foods store.</p></div>
       </div>
-    </div>
-  </nav>
+    </section>
 
-  <!-- Mobile Nav Overlay -->
-  <div class="mobile-overlay" id="mobileOverlay"></div>
-
-  <!--     HERO SECTION     -->
-  <section id="home" class="hero">
-    <canvas id="particleCanvas"></canvas>
-
-    <div class="hero-content">
-      <div class="hero-image-col" data-aos="fade-right" data-aos-duration="1000">
-        <div class="hero-img-wrapper">
-          <div class="hero-img-ring ring-1"></div>
-          <div class="hero-img-ring ring-2"></div>
-          <div class="hero-img-ring ring-3"></div>
-          <img src="images/pankaj-profile.jpg" fetchpriority="high" alt="Pankaj Sharma" class="hero-img floating" />
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            Open to Full-Stack / React.js roles
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-text-col" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-        <p class="hero-greeting mono">Full-Stack Developer · MERN &amp; React.js</p>
-        <h1 class="hero-name">Pankaj <span class="accent">Sharma</span></h1>
-        <div class="hero-typed-wrapper">
-          <span class="typed-prefix">I'm a </span>
-          <span id="typed-text" class="typed-accent"></span>
-        </div>
-        <p class="hero-bio">
-          Full-Stack Developer with hands-on MERN Stack training, software development internship, and 1 year of industry experience. Strong in React.js, JavaScript, MySQL, Node.js, Express.js, and REST APIs — building responsive web interfaces, integrating APIs, and collaborating in production team environments.
-        </p>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">
-            <span>Get In Touch</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="#projects" class="btn btn-outline">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-            <span>View My Work</span>
-          </a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="Update with your GitHub profile"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" title="Update with your LinkedIn profile"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#projects" class="social-icon" aria-label="View projects"><i class="fas fa-laptop-code"></i></a>
-          <a href="mailto:pankaj.sharma2000@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-scroll-indicator">
-      <span class="mono">Scroll</span>
-      <div class="scroll-line"><div class="scroll-dot"></div></div>
-    </div>
-  </section>
-
-  <!--     STATS SECTION     -->
-  <section id="stats" class="stats-section">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="stat-number" data-project-count data-count="3">3</div>
-          <div class="stat-suffix">+</div>
-          <p class="stat-label">Featured Projects</p>
-        </div>
-        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number" data-count="4">0</div>
-          <div class="stat-suffix">+</div>
-          <p class="stat-label">Core Capabilities</p>
-        </div>
-        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="stat-number" data-count="1">0</div>
-          <div class="stat-suffix">+</div>
-          <p class="stat-label">Year Industry Experience</p>
-        </div>
-        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="stat-number" data-count="15">0</div>
-          <div class="stat-suffix">+</div>
-          <p class="stat-label">Technologies &amp; Tools</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--     ABOUT SECTION     -->
-  <section id="about" class="about-section section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-tag mono">01. About</span>
-        <h2 class="section-title">Who I <span class="accent">Am</span></h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-img-col" data-aos="fade-right" data-aos-duration="900">
-          <div class="about-img-frame">
-            <img src="images/pankaj-about.jpg" loading="lazy" decoding="async" alt="Pankaj Sharma developer profile" />
-            <div class="about-img-decoration"></div>
-          </div>
-        </div>
-
-        <div class="about-text-col" data-aos="fade-left" data-aos-duration="900" data-aos-delay="100">
-          <h3 class="about-subtitle">Full-Stack Developer — React.js, Node.js &amp; MySQL</h3>
-          <p class="about-bio">
-            I'm Pankaj Sharma, a Full-Stack Developer based in Gwalior, Madhya Pradesh, with 1 year of experience as a Software Developer at Avyukta Intellicall Consulting Pvt. Ltd., a remote Software Developer Internship at Previewtax Private Limited, and hands-on MERN Stack training from Numeric Infosystem Pvt. Ltd.
-          </p>
-          <p class="about-bio">
-            I specialize in building responsive web and mobile applications using React.js and React Native, designing clean reusable UI components, integrating RESTful APIs, and managing relational databases with MySQL.
-          </p>
-
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <i class="fas fa-map-marker-alt accent"></i>
-              <span>Gwalior, Madhya Pradesh</span>
-            </div>
-            <div class="highlight-item">
-              <i class="fas fa-graduation-cap accent"></i>
-              <span>B.Tech CSE · RGPV, Bhopal</span>
-            </div>
-            <div class="highlight-item">
-              <i class="fas fa-briefcase accent"></i>
-              <span>1 Year Software Developer</span>
-            </div>
-            <div class="highlight-item">
-              <i class="fas fa-code accent"></i>
-              <span>MERN Stack &amp; React Native</span>
-            </div>
-          </div>
-
-          <!-- Timeline -->
-          <div class="timelines-wrapper">
-            <div class="timeline-block">
-              <h4 class="timeline-heading"><i class="fas fa-graduation-cap"></i> Education</h4>
-              <div class="timeline">
-                <div class="timeline-item">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-content">
-                    <span class="timeline-year mono">2022 – 2026</span>
-                    <h5>B.Tech – Computer Science &amp; Engineering</h5>
-                    <p>RGPV, Bhopal (M.P.)</p>
-                  </div>
-                </div>
-                <div class="timeline-item">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-content">
-                    <span class="timeline-year mono">2020 – 2021</span>
-                    <h5>Higher Secondary (12th)</h5>
-                    <p>H.S. School, Bhind (M.P.)</p>
-                  </div>
-                </div>
-                <div class="timeline-item">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-content">
-                    <span class="timeline-year mono">2018 – 2019</span>
-                    <h5>High School (10th)</h5>
-                    <p>Agrawal Vidhya Mandir, Bhind (M.P.)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-block">
-              <h4 class="timeline-heading"><i class="fas fa-briefcase"></i> Experience &amp; Training</h4>
-              <div class="timeline">
-                <div class="timeline-item">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-content">
-                    <span class="timeline-year mono">1 Year</span>
-                    <h5>Software Developer · Avyukta Intellicall Consulting Pvt. Ltd.</h5>
-                    <p>Developed responsive web &amp; mobile apps with React.js &amp; React Native, built reusable UI components, CRM features, and integrated RESTful APIs.</p>
-                  </div>
-                </div>
-                <div class="timeline-item">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-content">
-                    <span class="timeline-year mono">Jan 2025 – Jun 2025 · Remote</span>
-                    <h5>Software Developer Intern · Previewtax Private Limited</h5>
-                    <p>Contributed to feature development, bug fixes, code reviews, data-security practices, and Git version-control workflows.</p>
-                  </div>
-                </div>
-                <div class="timeline-item">
-                  <div class="timeline-dot"></div>
-                  <div class="timeline-content">
-                    <span class="timeline-year mono">2024 – 2025 · Gwalior, M.P.</span>
-                    <h5>MERN Stack Training · Numeric Infosystem Pvt. Ltd.</h5>
-                    <p>Hands-on web application development, Node.js &amp; Express.js RESTful APIs, MVC architecture, and API testing.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--     SKILLS SECTION     -->
-  <section id="skills" class="skills-section section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-tag mono">02. Skills</span>
-        <h2 class="section-title">Technical <span class="accent">Expertise</span></h2>
-      </div>
-
-      <div class="skills-categories" data-aos="fade-up" data-aos-delay="100">
-        <button class="skill-cat-btn active" data-cat="all">All</button>
-        <button class="skill-cat-btn" data-cat="frontend">Frontend</button>
-        <button class="skill-cat-btn" data-cat="backend">Backend</button>
-        <button class="skill-cat-btn" data-cat="database">Database</button>
-        <button class="skill-cat-btn" data-cat="tools">Tools</button>
-      </div>
-
-      <div class="skills-grid" id="skillsGrid">
-        <!-- Frontend -->
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="0">
-          <div class="skill-icon-wrap"><i class="devicon-react-original colored"></i></div>
-          <h4 class="skill-name">React.js</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
-          <span class="skill-percent mono">90%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="60">
-          <div class="skill-icon-wrap"><i class="devicon-javascript-plain colored"></i></div>
-          <h4 class="skill-name">JavaScript</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
-          <span class="skill-percent mono">88%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="120">
-          <div class="skill-icon-wrap"><i class="devicon-html5-plain colored"></i></div>
-          <h4 class="skill-name">HTML5</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
-          <span class="skill-percent mono">95%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="180">
-          <div class="skill-icon-wrap"><i class="devicon-css3-plain colored"></i></div>
-          <h4 class="skill-name">CSS3</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
-          <span class="skill-percent mono">90%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="0">
-          <div class="skill-icon-wrap"><i class="devicon-redux-original colored"></i></div>
-          <h4 class="skill-name">Redux</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
-          <span class="skill-percent mono">82%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="60">
-          <div class="skill-icon-wrap"><i class="devicon-bootstrap-plain colored"></i></div>
-          <h4 class="skill-name">Bootstrap</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
-          <span class="skill-percent mono">88%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="120">
-          <div class="skill-icon-wrap"><i class="devicon-materialui-plain colored"></i></div>
-          <h4 class="skill-name">Material UI</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
-          <span class="skill-percent mono">85%</span>
-        </div>
-        <div class="skill-card" data-cat="frontend" data-aos="zoom-in" data-aos-delay="180">
-          <div class="skill-icon-wrap"><i class="devicon-react-original colored"></i></div>
-          <h4 class="skill-name">React Native</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
-          <span class="skill-percent mono">80%</span>
-        </div>
-
-        <!-- Backend -->
-        <div class="skill-card" data-cat="backend" data-aos="zoom-in" data-aos-delay="0">
-          <div class="skill-icon-wrap"><i class="devicon-nodejs-plain colored"></i></div>
-          <h4 class="skill-name">Node.js</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
-          <span class="skill-percent mono">85%</span>
-        </div>
-        <div class="skill-card" data-cat="backend" data-aos="zoom-in" data-aos-delay="60">
-          <div class="skill-icon-wrap"><i class="devicon-express-original"></i></div>
-          <h4 class="skill-name">Express.js</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="84"></div></div>
-          <span class="skill-percent mono">84%</span>
-        </div>
-        <div class="skill-card" data-cat="backend" data-aos="zoom-in" data-aos-delay="120">
-          <div class="skill-icon-wrap"><i class="fas fa-plug accent"></i></div>
-          <h4 class="skill-name">REST APIs</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
-          <span class="skill-percent mono">88%</span>
-        </div>
-        <div class="skill-card" data-cat="backend" data-aos="zoom-in" data-aos-delay="180">
-          <div class="skill-icon-wrap"><i class="devicon-c-plain colored"></i></div>
-          <h4 class="skill-name">C</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div>
-          <span class="skill-percent mono">78%</span>
-        </div>
-
-        <!-- Database -->
-        <div class="skill-card" data-cat="database" data-aos="zoom-in" data-aos-delay="0">
-          <div class="skill-icon-wrap"><i class="devicon-mysql-plain colored"></i></div>
-          <h4 class="skill-name">MySQL</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
-          <span class="skill-percent mono">85%</span>
-        </div>
-        <div class="skill-card" data-cat="database" data-aos="zoom-in" data-aos-delay="60">
-          <div class="skill-icon-wrap"><i class="devicon-mongodb-plain colored"></i></div>
-          <h4 class="skill-name">MongoDB</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
-          <span class="skill-percent mono">80%</span>
-        </div>
-
-        <!-- Tools -->
-        <div class="skill-card" data-cat="tools" data-aos="zoom-in" data-aos-delay="0">
-          <div class="skill-icon-wrap"><i class="devicon-git-plain colored"></i></div>
-          <h4 class="skill-name">Git</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="86"></div></div>
-          <span class="skill-percent mono">86%</span>
-        </div>
-        <div class="skill-card" data-cat="tools" data-aos="zoom-in" data-aos-delay="60">
-          <div class="skill-icon-wrap"><i class="devicon-github-original"></i></div>
-          <h4 class="skill-name">GitHub</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
-          <span class="skill-percent mono">88%</span>
-        </div>
-        <div class="skill-card" data-cat="tools" data-aos="zoom-in" data-aos-delay="120">
-          <div class="skill-icon-wrap"><i class="devicon-vscode-plain colored"></i></div>
-          <h4 class="skill-name">VS Code</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div>
-          <span class="skill-percent mono">92%</span>
-        </div>
-        <div class="skill-card" data-cat="tools" data-aos="zoom-in" data-aos-delay="180">
-          <div class="skill-icon-wrap"><i class="fas fa-paper-plane accent"></i></div>
-          <h4 class="skill-name">Postman &amp; Thunder Client</h4>
-          <div class="skill-bar-wrap"><div class="skill-bar" data-width="86"></div></div>
-          <span class="skill-percent mono">86%</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--     PROJECTS SECTION     -->
-  <section id="projects" class="projects-section section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-tag mono">03. Key Projects</span>
-        <h2 class="section-title">Projects That <span class="accent">Show My Work</span></h2>
-      </div>
-
-      <div class="projects-grid">
-
-        <div class="project-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="project-img-wrap">
-            <img src="images/project-jobspider.svg" alt="JobSpider Full-Stack Job Portal" loading="lazy" width="800" height="500" />
-            <div class="project-overlay">
-              <a href="#contact" class="btn btn-sm btn-primary">
-                <i class="fas fa-envelope"></i> Request Demo
-              </a>
-              <a href="#resume" class="btn btn-sm btn-outline">
-                <i class="fas fa-file-alt"></i> Details
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MySQL</span>
-            </div>
-            <h3 class="project-name">JobSpider – Full-Stack Job Portal</h3>
-            <p class="project-desc">Built a job portal connecting recruiters and job seekers with separate role-based dashboards, access logic, and API integration for Admin, Company, and Candidate users in a team of 4.</p>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="project-img-wrap">
-            <img src="images/project-ahimsa.svg" alt="Ahimsa E-Commerce Full Stack Web Application" loading="lazy" width="800" height="500" />
-            <div class="project-overlay">
-              <a href="#contact" class="btn btn-sm btn-primary">
-                <i class="fas fa-envelope"></i> Request Demo
-              </a>
-              <a href="#resume" class="btn btn-sm btn-outline">
-                <i class="fas fa-file-alt"></i> Details
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MySQL</span>
-            </div>
-            <h3 class="project-name">Ahimsa E-Commerce</h3>
-            <p class="project-desc">Full-stack e-commerce web application featuring product listing, product details, shopping cart, order management, and seamless frontend-backend API &amp; database operations.</p>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="project-img-wrap">
-            <img src="images/project-crm.svg" alt="CRM Web and Mobile Applications" loading="lazy" width="800" height="500" />
-            <div class="project-overlay">
-              <a href="#about" class="btn btn-sm btn-primary">
-                <i class="fas fa-briefcase"></i> Experience
-              </a>
-              <a href="#contact" class="btn btn-sm btn-outline">
-                <i class="fas fa-envelope"></i> Ask About It
-              </a>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span class="tag">React.js</span><span class="tag">React Native</span><span class="tag">REST APIs</span><span class="tag">Git</span>
-            </div>
-            <h3 class="project-name">CRM Web &amp; Mobile Applications</h3>
-            <p class="project-desc">Developed and maintained responsive CRM web and mobile interfaces at Avyukta Intellicall Consulting Pvt. Ltd., building reusable UI components and seamless RESTful API integrations.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!--     SERVICES SECTION     -->
-  <section id="services" class="services-section section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-tag mono">04. Services</span>
-        <h2 class="section-title">What I <span class="accent">Build</span></h2>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
-          <div class="service-icon-wrap">
-            <i class="fas fa-laptop-code"></i>
-          </div>
-          <h3 class="service-title">Frontend &amp; React.js</h3>
-          <p class="service-desc">Responsive, fast web interfaces built with React.js, Redux, Bootstrap, Material UI, and modern HTML5/CSS3.</p>
-          <ul class="service-list">
-            <li>Reusable UI Components</li>
-            <li>State Management (Redux)</li>
-            <li>Responsive &amp; Accessible UI</li>
-          </ul>
-          <div class="service-number mono">01</div>
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="service-icon-wrap">
-            <i class="fas fa-layer-group"></i>
-          </div>
-          <h3 class="service-title">Full-Stack Web Apps</h3>
-          <p class="service-desc">End-to-end web applications using React.js, Node.js, Express.js, and MySQL following clean MVC architecture.</p>
-          <ul class="service-list">
-            <li>Role-Based Dashboards</li>
-            <li>E-Commerce &amp; CRM Systems</li>
-            <li>Database Design &amp; Queries</li>
-          </ul>
-          <div class="service-number mono">02</div>
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="service-icon-wrap">
-            <i class="fas fa-plug"></i>
-          </div>
-          <h3 class="service-title">REST API Integration</h3>
-          <p class="service-desc">Reliable backend endpoints and seamless frontend-backend communication tested with Postman and Thunder Client.</p>
-          <ul class="service-list">
-            <li>RESTful API Design</li>
-            <li>JSON Data Workflows</li>
-            <li>Debugging &amp; Stability</li>
-          </ul>
-          <div class="service-number mono">03</div>
-        </div>
-
-        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="service-icon-wrap">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <h3 class="service-title">Mobile App Features</h3>
-          <p class="service-desc">Cross-platform mobile application features in React Native with maintainable architecture and clean coding practices.</p>
-          <ul class="service-list">
-            <li>React Native Screens</li>
-            <li>API-Connected Mobile UI</li>
-            <li>Performance &amp; Bug Fixes</li>
-          </ul>
-          <div class="service-number mono">04</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--     RESUME SECTION     -->
-  <section id="resume" class="resume-section section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-tag mono">05. Resume</span>
-        <h2 class="section-title">Professional <span class="accent">Background</span></h2>
-      </div>
-
-      <div class="resume-card" data-aos="zoom-in" data-aos-duration="800">
-        <div class="resume-preview">
-          <div class="resume-mock">
-            <div class="resume-mock-header">
-              <div class="resume-mock-avatar"></div>
-              <div class="resume-mock-info">
-                <div class="resume-mock-line long"></div>
-                <div class="resume-mock-line short"></div>
-                <div class="resume-mock-line medium"></div>
-              </div>
-            </div>
-            <div class="resume-mock-section">
-              <div class="resume-mock-line section-head"></div>
-              <div class="resume-mock-line long"></div>
-              <div class="resume-mock-line medium"></div>
-              <div class="resume-mock-line long"></div>
-            </div>
-            <div class="resume-mock-section">
-              <div class="resume-mock-line section-head"></div>
-              <div class="resume-mock-line long"></div>
-              <div class="resume-mock-line medium"></div>
-            </div>
-            <div class="resume-mock-section">
-              <div class="resume-mock-line section-head"></div>
-              <div class="resume-mock-tags">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="resume-info">
-          <h3>Pankaj Sharma</h3>
-          <p class="mono accent">Full-Stack Developer · React.js &amp; MERN</p>
-          <p class="resume-desc">Download my complete resume PDF for detailed information on my experience at Avyukta Intellicall Consulting Pvt. Ltd., Previewtax Private Limited, MERN Stack training, key projects, and B.Tech CSE education.</p>
-          <div class="resume-stats">
-            <div><strong class="accent" data-project-count>3</strong> Key Projects</div>
-            <div><strong class="accent">1+ Yr</strong> Experience</div>
-            <div><strong class="accent">15+</strong> Skills &amp; Tools</div>
-          </div>
-          <a href="resume/Pankaj_Sharma_Resume.pdf" download class="btn btn-primary resume-download-btn">
-            <i class="fas fa-download"></i> Download Resume PDF
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--     CONTACT SECTION     -->
-  <section id="contact" class="contact-section section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <span class="section-tag mono">06. Contact</span>
-        <h2 class="section-title">Let's Connect <span class="accent">&amp; Collaborate</span></h2>
-        <p class="section-subtitle">Open to Full-Stack Developer and React.js Developer opportunities, internships, and project collaborations.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info-col" data-aos="fade-right">
-          <div class="contact-info-card">
-            <h3>Let's talk</h3>
-            <p>Have an opportunity, project idea, or team requirement? Feel free to reach out via email, phone, or the contact form.</p>
-
-            <div class="contact-items">
-              <div class="contact-item">
-                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                <div>
-                  <span class="contact-label mono">Email</span>
-                  <a href="mailto:pankaj.sharma2000@gmail.com">pankaj.sharma2000@gmail.com</a>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                <div>
-                  <span class="contact-label mono">Phone</span>
-                  <a href="tel:+919305068431">+91 9305068431</a>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <div>
-                  <span class="contact-label mono">Location</span>
-                  <span>Gwalior, Madhya Pradesh, India</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="contact-socials">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-              <a href="mailto:pankaj.sharma2000@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
-              <a href="tel:+919305068431" class="social-icon" aria-label="Phone"><i class="fas fa-phone"></i></a>
-            </div>
-          </div>
-
-          <!-- Map Placeholder -->
-          <div class="map-placeholder" data-aos="fade-up" data-aos-delay="200">
-            <div class="map-inner">
-              <i class="fas fa-map-marked-alt map-icon"></i>
-              <p>Gwalior, Madhya Pradesh</p>
-              <span class="mono">Open to Remote &amp; On-site Roles</span>
-            </div>
-            <div class="map-pulse"></div>
-          </div>
-        </div>
-
-        <div class="contact-form-col" data-aos="fade-left">
-          <form class="contact-form" id="contactForm">
-            <div class="form-group">
-              <label for="name" class="form-label">Full Name</label>
-              <div class="input-wrap">
-                <i class="fas fa-user input-icon"></i>
-                <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" required />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="email" class="form-label">Email Address</label>
-              <div class="input-wrap">
-                <i class="fas fa-envelope input-icon"></i>
-                <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="subject" class="form-label">Subject</label>
-              <div class="input-wrap">
-                <i class="fas fa-tag input-icon"></i>
-                <input type="text" id="subject" name="subject" class="form-input" placeholder="Job Opportunity / Project Inquiry" required />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="message" class="form-label">Message</label>
-              <div class="input-wrap textarea-wrap">
-                <i class="fas fa-comment input-icon"></i>
-                <textarea id="message" name="message" class="form-input form-textarea" rows="5" placeholder="Write your message here..." required></textarea>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-              <span id="btnText"><i class="fas fa-paper-plane"></i> Send Message</span>
-              <span id="btnLoading" style="display:none"><i class="fas fa-circle-notch fa-spin"></i> Sending...</span>
-            </button>
-            <div class="form-success" id="formSuccess">
-              <i class="fas fa-check-circle"></i> Thanks for reaching out! Your message is ready.
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--     FOOTER     -->
-  <footer id="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#home" class="nav-logo">
-            <span class="logo-bracket">&lt;</span>Pankaj<span class="logo-bracket">/&gt;</span>
-          </a>
-          <p>Full-Stack Developer building responsive React.js, Node.js, Express.js &amp; MySQL applications.</p>
-          <div class="footer-socials">
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="mailto:pankaj.sharma2000@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            <a href="tel:+919305068431" class="social-icon" aria-label="Phone"><i class="fas fa-phone"></i></a>
-          </div>
-        </div>
-
-        <div class="footer-links-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="portrait"><img src="images/pankaj-cutout.webp" width="900" height="1130" loading="lazy" alt="Pankaj Sharma" /></div>
+        <div>
+          <div class="head-row"><h2>Profile</h2><div class="host host-about" data-pose="point"><div class="bubble"><p>🎓 This is me: who I am and what I studied.</p><a class="link" href="#projects">Next, my projects</a></div><div class="scene" data-scene="about" aria-hidden="true"></div></div></div>
+          <p class="lead">I'm a full-stack developer from Gwalior, Madhya Pradesh, with two years of industry experience at Avyukta and Previewtax. I like owning a feature from the screen to the database: a clean interface, a dependable API and well-organised data.</p>
+          <dl class="stats">
+            <div><dt>projects built</dt><dd data-count="7">7</dd></div>
+            <div><dt>live websites</dt><dd data-count="4">4</dd></div>
+            <div><dt>years of experience</dt><dd data-count="2">2</dd></div>
+            <div><dt>tools I work with</dt><dd data-count="15" data-suffix="+">15+</dd></div>
+          </dl>
+          <h3>Education</h3>
+          <ul class="edu">
+            <li><strong>B.Tech, Computer Science &amp; Engineering</strong><span>RGPV, Bhopal</span><span>2022 to 2026</span></li>
+            <li><strong>Higher Secondary (12th)</strong><span>H.S. School, Bhind</span><span>2020 to 2021</span></li>
+            <li><strong>High School (10th)</strong><span>Agrawal Vidhya Mandir, Bhind</span><span>2018 to 2019</span></li>
           </ul>
         </div>
+      </div>
+    </section>
 
-        <div class="footer-links-col">
-          <h4>Core Stack</h4>
-          <ul>
-            <li><a href="#skills">React.js &amp; Redux</a></li>
-            <li><a href="#skills">Node.js &amp; Express.js</a></li>
-            <li><a href="#skills">MySQL &amp; REST APIs</a></li>
-            <li><a href="#skills">React Native</a></li>
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <div class="projects-grid">
+          <div><h2>Projects</h2>
+            <p class="lead">Four live websites from my work at Avyukta, plus apps and full-stack projects.</p>
+          <div class="tabs filters" id="projectFilter" role="group" aria-label="Filter projects"><button data-show="all" aria-pressed="true">All</button><button data-show="web" aria-pressed="false">Live websites</button><button data-show="mobile" aria-pressed="false">Mobile apps</button><button data-show="full" aria-pressed="false">Full-stack</button></div>
+        <div class="live">
+          <article data-kind="web full" data-screen="ahinsa"><div class="pic"><a class="shot" href="https://www.avyukta.in/itfy/ecom/ahinsa/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="images/shot-ahinsa.webp" width="1200" height="750" loading="lazy" alt="" /></a></div><div><h3>Ahinsa Foods</h3><p>Online store for an Indore snack brand. Shoppers search and filter the products, choose a pack size, build a gift box and add to the cart, in a light or dark theme.</p><p class="stack">React.js, Node.js, Express.js, MySQL</p><a class="link" href="https://www.avyukta.in/itfy/ecom/ahinsa/" target="_blank" rel="noopener noreferrer">Open Ahinsa Foods</a></div></article>
+          <article data-kind="web" data-screen="alphalink"><div class="pic"><a class="shot" href="https://alphalink-livid.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="images/shot-alphalink.webp" width="1200" height="750" loading="lazy" alt="" /></a></div><div><h3>AlphaLink</h3><p>Product website for 911 emergency dispatch software. Includes an animated camera-monitoring demo, a product tour and a dark interface that stays readable.</p><p class="stack">React.js, JavaScript</p><a class="link" href="https://alphalink-livid.vercel.app/" target="_blank" rel="noopener noreferrer">Open AlphaLink</a></div></article>
+          <article data-kind="web" data-screen="crm-pricing"><div class="pic"><a class="shot" href="https://crm-pricing-alpha.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="images/shot-crm-pricing.webp" width="1200" height="750" loading="lazy" alt="" /></a></div><div><h3>CRM Pricing</h3><p>Pricing website for CRM and cloud telephony products, with a cost calculator, a cart, and light and dark themes.</p><p class="stack">React.js, JavaScript</p><a class="link" href="https://crm-pricing-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">Open CRM Pricing</a></div></article>
+          <article data-kind="web" data-screen="ai-pricing"><div class="pic"><a class="shot" href="https://ai-pricing-bice.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="images/shot-ai-pricing.webp" width="1200" height="750" loading="lazy" alt="" /></a></div><div><h3>AI Pricing</h3><p>Pricing website for AI calling assistants. Visitors compare voice tiers, listen to samples and request a quote.</p><p class="stack">React.js, JavaScript</p><a class="link" href="https://ai-pricing-bice.vercel.app/" target="_blank" rel="noopener noreferrer">Open AI Pricing</a></div></article>
+        </div>
+        <h2 class="second">Apps and full-stack work</h2>
+        <div class="works">
+          <article data-kind="mobile" data-screen="salespoints"><div class="pic"><svg class="art" role="img" aria-label="Illustration of the SalesPoints app: a product list and a live location map" viewBox="0 0 640 400" font-family="Arial,sans-serif" font-weight="700" fill="var(--ink)"><g transform="translate(100 32)"><rect width="200" height="420" rx="24" fill="var(--wash)" stroke="var(--ink)" stroke-width="6"/><rect x="14" y="20" width="172" height="26" rx="6" fill="#ea580c"/><text x="26" y="37" font-size="11" fill="#fff">Deliver to home</text><g fill="var(--line)"><circle cx="38" cy="76" r="17" fill="var(--btn)"/><circle cx="80" cy="76" r="17"/><circle cx="122" cy="76" r="17"/><circle cx="164" cy="76" r="17"/></g><rect x="14" y="106" width="172" height="26" rx="6" fill="var(--bg)"/><text x="26" y="123" font-size="11" fill="var(--text)">Search products</text><g transform="translate(16 144)"><rect width="78" height="84" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="9" width="58" height="36" rx="3" fill="var(--line)"/><text x="10" y="60" font-size="10">OnePlus 12</text><text x="10" y="75" font-size="10" fill="var(--accent)">₹64,999</text></g><g transform="translate(106 144)"><rect width="78" height="84" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="9" width="58" height="36" rx="3" fill="var(--line)"/><text x="10" y="60" font-size="10">iPad Pro</text><text x="10" y="75" font-size="10" fill="var(--accent)">₹99,999</text></g><g transform="translate(16 238)"><rect width="78" height="84" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="9" width="58" height="36" rx="3" fill="var(--line)"/><text x="10" y="60" font-size="10">JBL Speaker</text><text x="10" y="75" font-size="10" fill="var(--accent)">₹3,499</text></g><g transform="translate(106 238)"><rect width="78" height="84" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="9" width="58" height="36" rx="3" fill="var(--line)"/><text x="10" y="60" font-size="10">Voltas AC</text><text x="10" y="75" font-size="10" fill="var(--accent)">₹32,999</text></g></g><g transform="translate(345 62)"><rect width="200" height="390" rx="24" fill="var(--map)" stroke="var(--ink)" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="12"><path d="M4 90h192M4 220h192M60 4v380M145 4v380"/></g><path d="M60 290V220H145V90" fill="none" stroke="var(--btn)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="285" r="12" fill="var(--bg)" stroke="var(--btn)" stroke-width="7"/><path d="M145 92c-26-32-16-52 0-52s26 20 0 52z" fill="#d43c3c"/><circle cx="145" cy="62" r="6" fill="var(--bg)"/></g></svg></div><div><h3>SalesPoints mobile app</h3><p>The React Native app that goes with the salespoints.in store. I built the app: Google and OTP sign-in, category filters, search, product pages and a live location map. A friend built the website.</p><p class="stack">React Native, Firebase, React Navigation, REST APIs</p><p class="links"><a class="link" href="https://github.com/Son123Pankaj/salespoints" target="_blank" rel="noopener noreferrer">App code</a><a class="link" href="https://salespoints.in/" target="_blank" rel="noopener noreferrer">Store website</a></p></div></article>
+          <article data-kind="full" data-screen="jobspider"><div class="pic"><svg class="art" role="img" aria-label="Diagram: candidate, company and admin dashboards connect through an Express API to MySQL" viewBox="0 0 640 400" font-family="Arial,sans-serif" font-weight="700" font-size="20"><g fill="none" stroke="var(--ink)" stroke-width="4"><path d="M220 90H290V200H330M220 200H330M220 310H290V200M450 200H500"/></g><g stroke="var(--ink)" stroke-width="4"><rect x="40" y="55" width="180" height="70" rx="8" fill="var(--bg)"/><rect x="40" y="165" width="180" height="70" rx="8" fill="var(--bg)"/><rect x="40" y="275" width="180" height="70" rx="8" fill="var(--bg)"/><rect x="330" y="145" width="120" height="110" rx="8" fill="var(--btn)"/><path d="M500 155v90c0 28 100 28 100 0v-90" fill="var(--btn)"/><ellipse cx="550" cy="155" rx="50" ry="19" fill="var(--bg)"/></g><g fill="var(--ink)" text-anchor="middle"><text x="130" y="97">Candidate</text><text x="130" y="207">Company</text><text x="130" y="317">Admin</text></g><g fill="#fff" text-anchor="middle"><text x="390" y="194">Express</text><text x="390" y="220">API</text><text x="550" y="222">MySQL</text></g></svg></div><div><h3>JobSpider job portal</h3><p>Connects recruiters with job seekers through separate dashboards for admins, companies and candidates. I worked on both frontend and backend in a team of four.</p><p class="stack">React.js, Redux, Material UI, Node.js, Express.js, MySQL</p><p class="links"><a class="link" href="https://github.com/Son123Pankaj/jobspider_front" target="_blank" rel="noopener noreferrer">Frontend code</a><a class="link" href="https://github.com/Son123Pankaj/jobspider_back" target="_blank" rel="noopener noreferrer">Backend code</a></p></div></article>
+          <article data-kind="mobile" data-screen="crm-apps"><div class="pic"><svg class="art" role="img" aria-label="Diagram: a CRM web app alongside its mobile app" viewBox="0 0 640 400" font-family="Arial,sans-serif" font-weight="700" font-size="20"><g stroke="var(--ink)" stroke-width="4"><rect x="50" y="60" width="410" height="265" rx="8" fill="var(--bg)"/><path d="M50 100h410M150 100v225"/><rect x="430" y="115" width="150" height="250" rx="18" fill="var(--wash)"/></g><g fill="var(--line)"><rect x="66" y="120" width="68" height="14"/><rect x="66" y="146" width="68" height="14"/><rect x="66" y="172" width="68" height="14"/><rect x="170" y="164" width="230" height="22"/><rect x="170" y="198" width="230" height="22"/><rect x="170" y="232" width="230" height="22"/><rect x="170" y="266" width="230" height="22"/></g><g fill="var(--ink)"><text x="170" y="145">Web CRM</text><text x="505" y="155" text-anchor="middle">Mobile</text></g><g fill="var(--bg)"><rect x="448" y="175" width="114" height="42" rx="5"/><rect x="448" y="227" width="114" height="42" rx="5"/></g><rect x="448" y="290" width="114" height="40" rx="5" fill="var(--btn)"/></svg></div><div><h3>CRM web and mobile apps</h3><p>Responsive CRM screens for web and mobile at Avyukta, built from reusable components and connected to REST APIs.</p><p class="stack">React.js, React Native, REST APIs</p></div></article>
+        </div>
+          </div>
+          <div class="host host-projects showcase" data-pose="laptop"><div class="scene" data-scene="projects" aria-hidden="true"></div><div class="bubble"><p>🚀 Pick any project and I'll open it on the laptop.</p><a class="link" href="#experience">Next, my experience</a></div><p class="showing" id="showing" aria-hidden="true"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="resize" id="resize">
+      <div class="wrap resize-grid">
+        <div><h2>Built for every screen</h2><p class="lead">Pick one of my live websites and drag its edge. The layout moves from desktop to tablet to phone.</p></div>
+        <div class="demo" id="demo">
+          <div class="demo-bar">
+            <div class="tabs" role="group" aria-label="Website">
+              <button data-site="ahinsa" data-name="Ahinsa Foods" aria-pressed="true">Ahinsa</button>
+              <button data-site="alphalink" data-name="AlphaLink" aria-pressed="false">AlphaLink</button>
+              <button data-site="crm-pricing" data-name="CRM Pricing" aria-pressed="false">CRM Pricing</button>
+              <button data-site="ai-pricing" data-name="AI Pricing" aria-pressed="false">AI Pricing</button>
+            </div>
+            <output id="demoSize">1440 px</output>
+          </div>
+          <div class="stage" id="stage">
+            <div class="frame" id="frame">
+              <img loading="lazy" data-size="desktop" class="on" src="images/shot-ahinsa.webp" alt="Ahinsa Foods on a desktop screen" />
+              <img loading="lazy" data-size="tablet" src="images/shot-ahinsa-tablet.webp" alt="Ahinsa Foods on a tablet" />
+              <img loading="lazy" data-size="mobile" src="images/shot-ahinsa-mobile.webp" alt="Ahinsa Foods on a phone" />
+            </div>
+            <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Screen width" aria-valuemin="390" aria-valuemax="1440" aria-valuenow="1440" aria-valuetext="1440 pixels"></div>
+          </div>
+          <div class="demo-foot">
+            <p>Drag the orange handle, or pick a size.</p>
+            <div class="tabs" role="group" aria-label="Screen size">
+              <button data-width="390">Phone</button><button data-width="820">Tablet</button><button data-width="1440">Desktop</button>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="wrap side-grid">
+        <div class="side"><h2>Experience</h2><div class="host host-experience" data-pose="point"><div class="bubble"><p>💼 This is where I've worked and trained.</p><a class="link" href="#skills">Next, my skills</a></div><div class="scene" data-scene="experience" aria-hidden="true"></div></div></div>
+        <ol class="jobs">
+          <li><div><h3>Software Developer</h3><p>Avyukta Intellicall Consulting Pvt. Ltd.</p><p class="when">October 2026 to present</p></div>
+            <ul><li>Built and maintained responsive web and mobile apps in React.js and React Native.</li><li>Created reusable UI components and integrated REST APIs.</li><li>Developed CRM features, improved the interface and resolved application issues.</li><li>Built the <a class="link" href="https://www.avyukta.in/itfy/ecom/ahinsa/" target="_blank" rel="noopener noreferrer">Ahinsa Foods online store</a>, with product search, pack sizes, a gift box builder and a cart.</li></ul></li>
+          <li><div><h3>Software Developer</h3><p>Previewtax Private Limited, remote</p><p class="when">January 2025 to October 2026</p></div>
+            <ul><li>Joined as an intern for the first six months, then continued with the team.</li><li>Worked with a cross-functional team on features, bug fixes and code reviews.</li><li>Followed coding standards, data-security practices and Git workflows.</li></ul></li>
+          <li><div><h3>MERN Stack Training</h3><p>Numeric Infosystem Pvt. Ltd., Gwalior</p><p class="when">2024 to 2025</p></div>
+            <ul><li>Built web apps and REST APIs with Node.js, Express.js and a database.</li><li>Practised MVC architecture, API testing and debugging.</li></ul></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap side-grid side-right">
+        <div>
+        <div><h2>Skills</h2>
+          <div class="tabs filters" id="skillFilter" role="group" aria-label="Filter skills"><button data-show="all" aria-pressed="true">All</button><button data-show="front" aria-pressed="false">Frontend and mobile</button><button data-show="back" aria-pressed="false">Backend</button><button data-show="tools" aria-pressed="false">Tools</button></div></div>
+        <div class="skill-row" data-kind="front"><h3>Frontend and mobile</h3><ul><li><img src="images/icons/react.svg" width="28" height="28" alt="" />React.js</li><li><img src="images/icons/react.svg" width="28" height="28" alt="" />React Native</li><li><img src="images/icons/javascript.svg" width="28" height="28" alt="" />JavaScript</li><li><img src="images/icons/redux.svg" width="28" height="28" alt="" />Redux</li><li><img src="images/icons/html5.svg" width="28" height="28" alt="" />HTML5</li><li><img src="images/icons/css3.svg" width="28" height="28" alt="" />CSS3</li><li><img src="images/icons/bootstrap.svg" width="28" height="28" alt="" />Bootstrap</li><li><img src="images/icons/materialui.svg" width="28" height="28" alt="" />Material UI</li></ul></div>
+        <div class="skill-row" data-kind="back"><h3>Backend and database</h3><ul><li><img src="images/icons/nodejs.svg" width="28" height="28" alt="" />Node.js</li><li><img src="images/icons/express.svg" width="28" height="28" alt="" />Express.js</li><li><img src="images/icons/mysql.svg" width="28" height="28" alt="" />MySQL</li><li><img src="images/icons/mongodb.svg" width="28" height="28" alt="" />MongoDB</li></ul></div>
+        <div class="skill-row" data-kind="tools"><h3>Tools and languages</h3><ul><li><img src="images/icons/git.svg" width="28" height="28" alt="" />Git</li><li><img src="images/icons/github.svg" width="28" height="28" alt="" />GitHub</li><li><img src="images/icons/vscode.svg" width="28" height="28" alt="" />VS Code</li><li><img src="images/icons/postman.svg" width="28" height="28" alt="" />Postman</li><li><img src="images/icons/c.svg" width="28" height="28" alt="" />C</li></ul></div>
+        <p class="also">I also work with REST APIs, JSON, MVC architecture and Thunder Client.</p>
+        </div>
+        <div class="side"><div class="host host-skills" data-pose="think"><div class="bubble"><p>🛠️ These are the tools I work with.</p><a class="link" href="#contact">Last stop, contact</a></div><div class="scene" data-scene="skills" aria-hidden="true"></div></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>Let's talk about the role</h2>
+          <p class="lead">I'm open to full-stack and React developer roles, remote or on-site.</p>
+          <ul class="reach">
+            <li><a href="mailto:pankaj.thapak2002@gmail.com">pankaj.thapak2002@gmail.com</a></li>
+            <li><a href="tel:+918305006343">+91 83050 06343</a></li>
+            <li><a href="https://www.linkedin.com/in/pankaj-sharma-b04782302/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/Son123Pankaj" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
+          <div class="host host-contact" data-pose="wave"><div class="bubble"><p>📩 That's the tour. I'd love to hear from you.</p><a class="link" href="#home">Back to the start</a></div><div class="scene" data-scene="contact" aria-hidden="true"></div></div>
         </div>
-
-        <div class="footer-contact-col">
-          <h4>Contact</h4>
-          <p><i class="fas fa-envelope accent"></i> pankaj.sharma2000@gmail.com</p>
-          <p><i class="fas fa-phone accent"></i> +91 9305068431</p>
-          <p><i class="fas fa-map-marker-alt accent"></i> Gwalior, Madhya Pradesh</p>
-        </div>
+        <!-- data-key: the Web3Forms access key. While it is empty, the form opens the visitor's email app. -->
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" data-key="">
+          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required />
+          <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required />
+          <input class="trap" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="subject">Subject</label><input id="subject" name="subject" required />
+          <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-note" id="formNote" role="status">I'll reply by email.</p>
+        </form>
       </div>
+    </section>
+  </main>
 
-      <div class="footer-bottom">
-        <p class="mono">© <span id="year"></span> Pankaj Sharma · Full-Stack Developer</p>
-        <p class="mono footer-tech">Built with HTML · CSS · JavaScript</p>
-      </div>
-    </div>
-  </footer>
+  <footer><div class="wrap foot-row"><p>© <span id="year">2027</span> Pankaj Sharma</p><p>Designed and built with HTML, CSS and JavaScript</p></div></footer>
 
-  <!--     BACK TO TOP     -->
-  <button id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!--     CURSOR     -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-outline" id="cursorOutline"></div>
-
-  <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.16/typed.umd.js"></script>
-  <script src="js/script.js?v=perf-1"></script>
+  <template id="character"><svg viewBox="0 0 200 300" aria-hidden="true">
+  <ellipse cx="110" cy="291" rx="62" ry="7" fill="#101b2d" opacity=".14"/>
+  <path d="M80 232h28v50H80zM112 232h28v50h-28z" fill="#41547f"/>
+  <path d="M70 290c0-12 14-14 38-12v12zM150 290c0-12-14-14-38-12v12z" fill="#fff" stroke="#101b2d" stroke-width="3"/>
+  <g class="arm back-r" fill="none" stroke="#12707f" stroke-width="19" stroke-linecap="round"><path d="M143 178q20 24 12 46"/></g>
+  <circle class="back-r" cx="153" cy="233" r="10" fill="#c98f68"/>
+  <path d="M97 140h26v24H97z" fill="#b57c57"/>
+  <path d="M73 172c9-11 23-13 37-8 14-5 28-3 37 8l5 66H68z" fill="#3b5263"/>
+  <path d="M95 152l15 20 15-20 4 9-19 24-19-24z" fill="#12707f"/><path d="M93 150l17 24-4 8-17-22zM127 150l-17 24 4 8 17-22z" fill="#22323d"/>
+  <path d="M110 184v54" stroke="#22323d" stroke-width="2"/><g fill="#e0b45c"><circle cx="110" cy="194" r="3"/><circle cx="110" cy="210" r="3"/><circle cx="110" cy="226" r="3"/></g>
+  <g class="head">
+    <ellipse cx="63" cy="96" rx="9" ry="12" fill="#b57c57"/><ellipse cx="157" cy="96" rx="9" ry="12" fill="#b57c57"/>
+    <path d="M65 78c0-44 90-44 90 0l-2 32c-3 28-23 41-43 41s-40-13-43-41z" fill="#c98f68"/>
+    <path d="M65 92c2 17 6 27 15 32 8 4 12 11 30 11s22-7 30-11c9-5 13-15 15-32l-2 20c-3 28-23 39-43 39s-40-11-43-39z" fill="#4a352c"/><path d="M93 116q9-6 17-3 8-3 17 3-8 2-17 1-9 1-17-1z" fill="#3a2924"/>
+    <path d="M99 121q11 4 22 0-3 9-11 9t-11-9z" fill="#fff" stroke="#8a4f3c" stroke-width="1.5"/>
+    <path d="M108 92q-6 13 1 14 4 0 6-2" fill="none" stroke="#a56c49" stroke-width="3" stroke-linecap="round"/>
+    <g class="eyes"><ellipse cx="90" cy="92" rx="8" ry="8.500" fill="#fff"/><ellipse cx="130" cy="92" rx="8" ry="8.500" fill="#fff"/><g class="pupils" fill="#1c1514"><circle cx="89" cy="93" r="4.600"/><circle cx="129" cy="93" r="4.600"/></g></g>
+    <path d="M79 79q10-6 21-1M120 78q11-5 21 1" fill="none" stroke="#2a2120" stroke-width="5" stroke-linecap="round"/>
+    <path d="M61 94C44 50 74 16 114 19c40 1 60 32 46 75-3-10-5-20-10-30-14 14-44 16-64 17-10 1-20 3-25 13z" fill="#3a2d2b"/>
+    <path d="M68 72c26 0 54-10 72-30M66 60c22-2 42-10 58-26" fill="none" stroke="#5d4a46" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g class="pose rest"><path d="M77 178q-20 24-12 46" class="sleeve"/><circle cx="67" cy="233" r="10" class="hand"/></g>
+  <g class="pose wave"><path d="M77 178Q50 186 42 158" class="sleeve"/><g><path d="M41 150V134" class="finger" style="stroke-width:15"/><path d="M33 134l-5-12M39 130l-2-15M46 130l3-14M51 136l8-10" class="finger"/></g></g>
+  <g class="pose point"><path d="M77 178Q56 190 36 180" class="sleeve"/><circle cx="26" cy="177" r="10" class="hand"/><path d="M22 173L5 168" class="finger"/></g>
+  <g class="pose laptop"><path d="M77 180q-18 26 8 42M143 180q18 26-8 42" class="sleeve"/><path d="M76 190h68l5 42H71z" fill="#cfd7e4" stroke="#101b2d" stroke-width="3"/><path d="M103 205l-7 6 7 6M117 205l7 6-7 6" fill="none" stroke="#2247c4" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="228" r="9" class="hand"/><circle cx="146" cy="228" r="9" class="hand"/></g>
+  <g class="pose think"><path d="M77 180Q56 214 84 176" class="sleeve"/><circle cx="92" cy="159" r="10" class="hand"/><path d="M93 155l6-9" class="finger"/></g>
+</svg></template>
+  <a class="to-top" id="toTop" href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a>
+  <div class="inspector" id="inspector" hidden><span></span></div>
+  <script src="js/script.js?v=28"></script>
+  <script src="js/scene.js?v=28" onerror="drawFlatCharacter()"></script>
 </body>
 </html>
