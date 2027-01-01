@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ahinsa Foods case study | Pankaj Sharma</title>
+  <meta name="description" content="How Pankaj Sharma designed and built the Ahinsa Foods online store: product browsing, cart, gift box builder, dark theme and mobile layout." />
+  <meta name="theme-color" content="#fffaf3" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Ahinsa Foods case study | Pankaj Sharma" />
+  <meta property="og:description" content="How I designed and built an online store for an Indore snack brand." />
+  <meta property="og:url" content="https://portfolio-sigma-one-s6o6u7922f.vercel.app/ahinsa.html" />
+  <meta property="og:image" content="https://portfolio-sigma-one-s6o6u7922f.vercel.app/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pankaj Sharma, Full-Stack Developer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    (function (root) {
+      var theme;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.theme = theme;
+    })(document.documentElement);
+  </script>
+  <link rel="icon" type="image/svg+xml" href="images/pankaj.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Nunito:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=37" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav"><div class="wrap nav-row"><a class="nav-name" href="index.html">Pankaj Sharma</a><a class="link" href="index.html#projects">All projects</a></div></header>
+  <main id="main" class="case">
+    <div class="wrap">
+      <h1>Ahinsa Foods</h1>
+      <p class="lead">An online store for an Indore snack brand with 20 products. I designed the interface and built it, from the product cards to the database.</p>
+      <dl class="case-facts"><div><dt>My role</dt><dd>Design, frontend and backend</dd></div><div><dt>Built with</dt><dd>React.js, Node.js, Express.js, MySQL</dd></div><div><dt>Typeface</dt><dd>Jost</dd></div></dl>
+      <a class="btn" href="https://www.avyukta.in/itfy/ecom/ahinsa/" target="_blank" rel="noopener noreferrer">Open the live store</a>
+      <img class="case-hero" src="images/shot-ahinsa.webp" alt="Ahinsa Foods home page with the Banana Bhujiya banner" width="1200" height="750" />
+      <section class="case-part">
+        <div><h2>Find a snack quickly</h2><p>Search and six category filters sit directly above the products. Choosing a filter updates the product count, so shoppers know how much is left to look through.</p><p>Each card holds everything needed to decide: pack size, price, discount and stock. Shoppers can add to the cart without opening a product page.</p></div>
+        <img src="images/case-ahinsa-products.webp" alt="Product list with search, category filters and four product cards" width="1200" height="750" loading="lazy" />
+      </section>
+      <section class="case-part flip">
+        <div><h2>Keep shopping while the cart is open</h2><p>The cart slides in over the page, so shoppers keep their place in the list.</p><p>It shows how much more to spend for free delivery, checks delivery by PIN code and breaks down the total before sign-in.</p></div>
+        <img src="images/case-ahinsa-cart.webp" alt="Cart panel open over the product list" width="1200" height="750" loading="lazy" />
+      </section>
+      <section class="case-part">
+        <div><h2>Make a gift in four picks</h2><p>The gift box builder turns a bundle into a small task: four empty slots to fill from a list.</p><p>The button says how many picks remain, and the price and saving stay visible the whole time.</p></div>
+        <img src="images/case-ahinsa-gift.webp" alt="Gift box builder with four slots and a list of snacks" width="1200" height="750" loading="lazy" />
+      </section>
+      <section class="case-part flip">
+        <div><h2>Light and dark themes</h2><p>The dark theme keeps the same layout and the same green for stock and discounts, so nothing has to be learned again.</p></div>
+        <img src="images/case-ahinsa-dark.webp" alt="Product list in the dark theme" width="1200" height="750" loading="lazy" />
+      </section>
+      <section class="case-part phone">
+        <div><h2>The same store on a phone</h2><p>Search takes the full width, filters scroll sideways and products stack in one column with a full-width Quick Add button.</p></div>
+        <img src="images/case-ahinsa-mobile.webp" alt="Product list on a phone" width="500" height="1082" loading="lazy" />
+      </section>
+      <section class="case-next"><h2>Want to know more?</h2><p class="lead">I'm happy to walk you through the design and the code.</p><div class="actions"><a class="btn" href="index.html#contact">Contact me</a><a class="btn btn-line" href="index.html#projects">See other projects</a></div></section>
+    </div>
+  </main>
+  <footer><div class="wrap foot-row"><p>© 2027 Pankaj Sharma</p></div></footer>
+</body>
+</html>

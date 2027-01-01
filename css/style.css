@@ -320,6 +320,25 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); }
   .side-grid .skill-row ul { grid-template-columns: 1fr 1fr; }
 }
 
+/* Phones: project cards sit side by side and swipe, and everything stands closer together */
+@media (max-width: 640px) {
+  section:not(.hero) { padding-block: 3rem; }
+  .second { margin-top: 2.75rem; }
+  .portrait img { max-width: 220px; }
+  .swipe { display: flex; gap: .9rem; margin: 1.25rem -1.25rem 0; padding: .5rem 1.25rem 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe article { flex: 0 0 84%; scroll-snap-align: start; }
+  .swipe article:only-child { flex-basis: 100%; }
+  .showcase .scene { height: min(88vw, 400px); }
+  .host-experience .scene, .host-skills .scene { height: 290px; }
+  .jobs > li { padding-bottom: 1.75rem; }
+  .skill-row li { gap: .55rem; padding: .6rem .7rem; font-size: .95rem; }
+  .skill-row img { width: 24px; height: 24px; }
+  .stats { margin-top: 1.25rem; padding-block: 1rem; }
+  textarea { height: 7rem; }
+  .to-top { left: auto; right: .75rem; bottom: .75rem; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background .2s, border-color .2s, translate .2s; }
   .btn:hover { translate: 0 -1px; }
