@@ -37,8 +37,8 @@ fields.forEach(field => {
   field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') checkField(field); });
 });
 
-// Sending opens WhatsApp with every detail filled in; the visitor presses send there.
-// With a Web3Forms key in data-key, the same details are also emailed to me automatically.
+// With a Web3Forms key in data-key, messages are emailed to me directly and the visitor stays on the page.
+// Until there is a key, WhatsApp opens with every detail filled in, so nothing is lost.
 document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
@@ -51,10 +51,10 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
 
   const details = `Name: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.message}`;
   const link = (text, href) => Object.assign(document.createElement('a'), { className: 'link', textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
-  const whatsapp = link('Open WhatsApp', `https://wa.me/918305006343?text=${encodeURIComponent(`New message from your portfolio\n\n${details}`)}`);
+  const whatsapp = link('open WhatsApp', `https://wa.me/918305006343?text=${encodeURIComponent(`New message from your portfolio\n\n${details}`)}`);
   const gmail = link('send it with Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=pankaj.thapak2002@gmail.com&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(details)}`);
   // Opened straight from the click, before any waiting, so browsers don't block it
-  whatsapp.click();
+  if (!form.dataset.key) whatsapp.click();
 
   let emailed = false;
   if (form.dataset.key) {
@@ -75,9 +75,9 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   if (emailed) {
     form.reset();
     fields.forEach(field => field.removeAttribute('aria-invalid'));
-    note.replaceChildren("Message emailed. Thank you, I'll reply soon. You can also send it on WhatsApp: ", whatsapp, '.');
+    note.textContent = "Message sent. Thank you, I'll reply soon.";
   } else {
-    note.replaceChildren('Your message is ready in WhatsApp. Press send there to finish. If it did not open: ', whatsapp, ' or ', gmail, '.');
+    note.replaceChildren(form.dataset.key ? "That didn't go through. Your message is still here, so you can " : 'Your message is ready in WhatsApp. Press send there to finish. If it did not open: ', whatsapp, ' or ', gmail, '.');
   }
 });
 
@@ -101,7 +101,7 @@ function onScroll() {
   nav.style.setProperty('--p', max > 0 ? Math.min(scrollY / max, 1) : 0);
   toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
   // A fast scroll can outrun the observer, so nothing already passed stays hidden
-  all('.reveal:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.6) el.classList.add('in'); });
+  all('.reveal:not(.in), .bounce:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * 0.6) el.classList.add('in'); });
   let current = -1;
   sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
   sectionLinks.forEach((a, i) => {
@@ -125,26 +125,34 @@ function once(elements, threshold, run) {
 }
 
 if (!calm) {
-  // Headline rises word by word
-  const h1 = document.querySelector('.hero h1');
-  const words = h1.textContent.split(' ');
-  h1.setAttribute('aria-label', h1.textContent);
-  h1.replaceChildren(...words.flatMap((word, i) => {
-    const mask = document.createElement('span');
-    const inner = document.createElement('span');
-    mask.className = 'w';
-    mask.setAttribute('aria-hidden', 'true');
-    mask.style.setProperty('--i', i);
-    inner.textContent = word;
-    mask.append(inner);
-    return [mask, ' '];
-  }));
+  // Headings bounce in letter by letter. Words stay whole for line breaks, and screen readers get the plain text.
+  const headings = all('.hero h1, main section h2');
+  headings.forEach(heading => {
+    const text = heading.textContent;
+    let i = 0;
+    heading.setAttribute('aria-label', text);
+    heading.classList.add('bounce');
+    heading.replaceChildren(...text.split(' ').flatMap(word => {
+      const whole = document.createElement('span');
+      whole.className = 'w';
+      whole.setAttribute('aria-hidden', 'true');
+      whole.append(...[...word].map(letter => {
+        const span = document.createElement('span');
+        span.textContent = letter;
+        span.style.setProperty('--i', i++);
+        return span;
+      }));
+      return [whole, ' '];
+    }));
+  });
+  once(headings, 0.4, el => el.classList.add('in'));
 
   // Content arrives as it is scrolled to; siblings follow one another
-  const groups = ['.about h2', '.portrait', '.projects h2', '.live article', '.works article', '.experience h2', '.jobs > li', '.skills h2', '.skill-row', '.contact-grid > *'];
+  const groups = ['.portrait', '.stats > div', '.edu li', '.projects .lead', '.live article', '.works article', '.resize .lead', '.demo', '.jobs > li', '.skill-row li', '.contact-grid > *'];
   const items = groups.flatMap(sel => all(sel).map((el, i) => {
     el.classList.add('reveal');
-    if (sel === '.works article') el.style.setProperty('--d', `${(i % 2) * 90}ms`);
+    const across = { '.stats > div': 4, '.edu li': 3, '.live article': 2, '.works article': 2, '.skill-row li': 3 }[sel];
+    if (across) el.style.setProperty('--d', `${(i % across) * 110}ms`);
     return el;
   }));
   once(items, 0.12, el => el.classList.add('in'));

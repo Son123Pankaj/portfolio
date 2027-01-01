@@ -227,6 +227,16 @@ function float(obj, amount = 0.06, speed = 1, spin = 0) {
   floaters.push({ obj, y: obj.position.y, ry: obj.rotation.y, amount, speed, spin, phase: floaters.length * 1.7 });
   return obj;
 }
+// Things that turn once all the way round when clicked, and once by themselves when first seen
+const spinners = [];
+function spinnable(obj, auto = null) {
+  const turn = group(obj.parent, obj.position.x, obj.position.y, obj.position.z);
+  turn.add(obj);
+  obj.position.set(0, 0, 0);
+  Object.assign(turn.userData, { spin: 1, z: turn.position.z, auto, hover: 0 });
+  spinners.push(turn);
+  return obj;
+}
 function bracket(parent, x, y, z, flip, color, size = 1) {
   const g = group(parent, x, y, z);
   for (const s of [-1, 1]) {
@@ -307,12 +317,15 @@ const SETS = {
     const m = screen(textures.mobile, 1.02, 2.2, 0.11);
     m.position.z = 0.072;
     phone.add(m);
+    spinnable(pc, 1.1);
+    spinnable(phone, 0.3);
     float(phone, 0.09, 0.9);
     const tag = group(g, 1.75, 4.55, -0.2);
     bracket(tag, -0.62, 0, 0, true, C.orange, 1.35);
     mesh(pill(0.085, 0.6), C.gold, 0, 0, 0, tag).rotation.z = -0.32;
     bracket(tag, 0.62, 0, 0, false, C.rust, 1.35);
     tag.rotation.z = -0.06;
+    spinnable(tag);
     float(tag, 0.09, 1.1);
     float(mesh(new THREE.TorusGeometry(0.24, 0.09, 20, 40), C.peach, -2.95, 1.1, 0.7, g), 0.08, 1, 0.6);
   } },
@@ -342,6 +355,8 @@ const SETS = {
     const phone = group(pc, 2.15, 0.85, 1.25);
     phone.rotation.set(-0.1, -0.35, -0.05);
     mesh(box(0.86, 1.78, 0.1, 0.1), mat(C.ink, 0.3, 0.3), 0, 0, 0, phone);
+    spinnable(phone);
+    spinnable(pc, 0.2);
     float(pc, 0.05, 0.9);
     showroom = makeShowroom(pc, lid, phone);
   } },
@@ -351,7 +366,7 @@ const SETS = {
       mesh(box(1.3, h, 1.3, 0.09), color, x, h / 2, 0, g);
       mesh(new THREE.PlaneGeometry(1.14, 0.3), label(text, { w: 320, h: 84, size: 52, color: ink }), x, h - 0.3, 0.655, g);
     });
-    const bag = float(group(g, -1.35, 1.35, 0.1), 0.07, 1, 0);
+    const bag = float(spinnable(group(g, -1.35, 1.35, 0.1)), 0.07, 1, 0);
     bag.rotation.y = 0.35;
     mesh(box(0.82, 0.56, 0.26, 0.08), '#8a5a36', 0, 0, 0, bag);
     mesh(box(0.84, 0.06, 0.28, 0.02), '#6c4426', 0, 0.03, 0, bag);
@@ -374,7 +389,7 @@ const SETS = {
     g.userData.orbit = ring;
   } },
   contact: { tall: 4.0, pose: 'wave', at: [-0.55, 0, 0], size: 1.05, build(g) {
-    const mail = float(group(g, 1.25, 1.35, 0.1), 0.09, 1);
+    const mail = float(spinnable(group(g, 1.25, 1.35, 0.1), 0.3), 0.09, 1);
     mail.rotation.set(0.05, -0.4, 0.08);
     mesh(box(1.5, 1.0, 0.14, 0.07), C.white, 0, 0, 0, mail);
     for (const s of [-1, 1]) {
@@ -439,6 +454,44 @@ function start() {
   addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
   pointer.x = innerWidth / 2; pointer.y = innerHeight / 2;
 
+  const ray = new THREE.Raycaster();
+  let hovered = null, moved = false;
+  function deviceAt(event) {
+    if (calm || event.target.closest?.('a, button, input, textarea, label, .handle, [data-screen], .nav, .bubble')) return null;
+    ray.setFromCamera(new THREE.Vector2(event.clientX / W * 2 - 1, 1 - event.clientY / H * 2), camera);
+    const inView = spinners.filter(turn => { for (let p = turn; p; p = p.parent) if (!p.visible) return false; return true; });
+    let hit = ray.intersectObjects(inView, true)[0]?.object;
+    while (hit && !('spin' in hit.userData)) hit = hit.parent;
+    return hit || null;
+  }
+  addEventListener('click', e => {
+    const turn = deviceAt(e);
+    if (turn && turn.userData.spin === 1) turn.userData.spin = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (moved || e.pointerType === 'touch') return;
+    moved = true;
+    requestAnimationFrame(() => {
+      moved = false;
+      hovered = deviceAt(e);
+      document.body.style.cursor = hovered ? 'pointer' : '';
+    });
+  }, { passive: true });
+  function turnDevices(dt) {
+    for (const turn of spinners) {
+      const u = turn.userData;
+      u.hover += ((turn === hovered ? 1 : 0) - u.hover) * Math.min(1, dt * 10);
+      if (u.auto !== null && !calm && u.seen) { u.auto -= dt; if (u.auto <= 0) { u.auto = null; u.spin = 0; } }
+      if (u.spin < 1) u.spin = Math.min(1, u.spin + dt / 1.35);
+      // Runs slightly past the front, then settles back
+      const t = u.spin - 1;
+      turn.rotation.y = u.spin === 1 ? 0 : (1 + 2.1 * t ** 3 + 1.1 * t ** 2) * Math.PI * 2;
+      const lift = Math.sin(u.spin * Math.PI);
+      turn.position.z = u.z - lift * 1.5;
+      turn.scale.setScalar(1 + u.hover * 0.035);
+    }
+  }
+
   let current = null, flight = 0, blinkAt = 2;
   const from = { x: 0, y: 0, z: 0, s: 1 };
   const joints = POSES.wave.map(a => [...a]);
@@ -470,6 +523,10 @@ function start() {
       if (gap < nearest) { nearest = gap; best = spot; }
       if (!inView) continue;
       if (spot.shown < 1 && p.r.top < H * 0.85) spot.shown = Math.min(1, spot.shown + dt * 1.6);
+      if (spot.shown === 1 && !spot.ready) {
+        spot.ready = true;
+        spinners.forEach(turn => { for (let p = turn; p; p = p.parent) if (p === spot.g) turn.userData.seen = true; });
+      }
       const grow = 1 - (1 - spot.shown) ** 3;
       spot.g.position.set(p.x, p.y, 0);
       spot.g.scale.setScalar(Math.max(p.unit * grow, 0.001));
@@ -481,6 +538,7 @@ function start() {
         cube.rotation.set(0.12, Math.sin(a + 1) * 0.5, 0);
       });
     }
+    turnDevices(dt);
     showroom?.(dt, pointer.x / W - 0.5);
     drawBackdrop?.(time, pointer.x / W - 0.5);
     for (const f of floaters) {
