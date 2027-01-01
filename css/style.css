@@ -148,7 +148,7 @@ h3 { font-family: Nunito, "Instrument Sans", sans-serif; font-size: 1.3rem; font
 section:not(.hero) { padding-block: clamp(4.5rem, 8vw, 7rem); }
 .about-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: var(--gap); align-items: center; }
 .portrait { border-bottom: 2px solid var(--line); }
-.portrait img { width: 100%; max-width: 400px; margin-inline: auto; }
+.portrait img { width: 100%; max-width: 300px; margin-inline: auto; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; padding-block: 1.4rem; border-block: 1px solid var(--line); }
 .stats div { display: flex; flex-direction: column; }
 .stats dd { order: -1; font-size: 2.3rem; font-weight: 650; letter-spacing: -.03em; line-height: 1.15; color: var(--accent); font-variant-numeric: tabular-nums; }
