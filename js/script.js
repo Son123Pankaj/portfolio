@@ -273,6 +273,58 @@ if (!calm) {
   }, { passive: true });
 }
 
+/* A short spoken welcome, once per visit. Browsers allow sound only after a tap, click or key press, so it waits for the first one. */
+(() => {
+  const voice = window.speechSynthesis;
+  if (!voice || !window.SpeechSynthesisUtterance) return;
+  const btn = document.getElementById('soundBtn');
+  const note = document.getElementById('welcome');
+  const tries = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+  const store = (box, key, value) => { try { return value === undefined ? window[box].getItem(key) : window[box].setItem(key, value); } catch (e) { return null; } };
+  let muted = store('localStorage', 'portfolio-muted') === '1';
+  let line = null;
+  voice.getVoices(); // starts loading the list
+
+  function show() {
+    btn.setAttribute('aria-pressed', String(muted));
+  }
+  function stopWaiting() {
+    tries.forEach(type => document.removeEventListener(type, first, true));
+  }
+  function speak() {
+    if (line) return;
+    line = new SpeechSynthesisUtterance("Welcome to Pankaj's portfolio.");
+    const voices = voice.getVoices();
+    line.voice = voices.find(v => /^en[-_]IN/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+    line.lang = line.voice ? line.voice.lang : 'en-IN';
+    line.volume = 0.55;
+    line.rate = 0.95;
+    line.onstart = () => {
+      store('sessionStorage', 'portfolio-welcomed', '1');
+      stopWaiting();
+    };
+    line.onend = line.onerror = () => { line = null; }; // if it was refused, the next tap tries again
+    voice.speak(line);
+    note.classList.add('show');
+    setTimeout(() => note.classList.remove('show'), 3800);
+  }
+  function first(e) {
+    if (muted || btn.contains(e.target)) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    speak();
+  }
+
+  btn.hidden = false;
+  show();
+  btn.addEventListener('click', () => {
+    muted = !muted;
+    store('localStorage', 'portfolio-muted', muted ? '1' : '0');
+    show();
+    if (muted) { voice.cancel(); note.classList.remove('show'); } else speak();
+  });
+  if (!store('sessionStorage', 'portfolio-welcomed')) tries.forEach(type => document.addEventListener(type, first, { capture: true, passive: true }));
+})();
+
 /* Light and dark themes. The first paint is set by the small script in <head>. */
 (() => {
   const root = document.documentElement;
