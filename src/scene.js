@@ -351,6 +351,8 @@ const SETS = {
     mesh(box(1.3, 0.02, 0.72, 0.01), mat('#b39680', 0.4, 0.3), 0, 0.075, 0.68, pc);
     const lid = group(pc, 0, 0.06, -1.2);
     lid.rotation.x = -0.24;
+    // The laptop opens as it arrives
+    g.userData.open = near => { lid.rotation.x = -0.24 + (1 - THREE.MathUtils.smoothstep(near, 0.35, 0.95)) * 1.75; };
     mesh(box(4.5, 2.95, 0.11, 0.1), mat(C.ink, 0.35, 0.2), 0, 1.5, 0, lid);
     const phone = group(pc, 2.15, 0.85, 1.25);
     phone.rotation.set(-0.1, -0.35, -0.05);
@@ -402,6 +404,65 @@ const SETS = {
   } }
 };
 
+/* ---------- What surrounds every set: a turning floor and objects circling in depth ---------- */
+const floorTexture = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1024;
+  const x = c.getContext('2d');
+  x.translate(512, 512);
+  const glow = x.createRadialGradient(0, 0, 20, 0, 0, 500);
+  glow.addColorStop(0, 'rgba(255,170,80,.55)'); glow.addColorStop(0.55, 'rgba(255,170,80,.2)'); glow.addColorStop(1, 'rgba(255,170,80,0)');
+  x.fillStyle = glow;
+  x.beginPath(); x.arc(0, 0, 500, 0, 7); x.fill();
+  x.strokeStyle = '#ee7a22';
+  x.lineWidth = 3;
+  for (let r = 80; r <= 480; r += 80) { x.globalAlpha = 1 - r / 560; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); }
+  const fade = x.createRadialGradient(0, 0, 60, 0, 0, 490);
+  fade.addColorStop(0, 'rgba(238,122,34,.75)'); fade.addColorStop(1, 'rgba(238,122,34,0)');
+  x.globalAlpha = 1;
+  x.strokeStyle = fade;
+  for (let i = 0; i < 24; i++) { x.rotate(Math.PI / 12); x.beginPath(); x.moveTo(0, 80); x.lineTo(0, 490); x.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+})();
+// [kind, size]
+const ORBIT = {
+  home: [['gear', 0.95], ['ball', 0.75], ['cube', 0.7], ['ring', 0.8], ['gear', 0.6], ['ball', 0.4], ['cube', 0.45]],
+  about: [['ball', 0.5], ['ring', 0.55], ['cube', 0.45], ['pen', 0.6]],
+  projects: [['gear', 1.0], ['cube', 0.75], ['ball', 0.8], ['code', 0.9], ['ring', 0.8], ['ball', 0.4], ['gear', 0.6]],
+  experience: [['gear', 0.95], ['ball', 0.65], ['cube', 0.6], ['ring', 0.7], ['ball', 0.35], ['gear', 0.55]],
+  skills: [['ball', 0.4], ['gear', 0.55], ['ring', 0.45]],
+  contact: [['ball', 0.5], ['ring', 0.55], ['cube', 0.5], ['gear', 0.6]]
+};
+function surround(g, name, tall) {
+  const tilt = group(g, 0, 0.02, -0.3);
+  tilt.rotation.x = -Math.PI / 2 + 0.16;
+  const floor = mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: floorTexture, transparent: true, depthWrite: false, toneMapped: false }), 0, 0, 0, tilt);
+  floor.renderOrder = -1;
+  const things = ORBIT[name].map(([kind, size], i, list) => {
+    const o = group(g);
+    LOOSE[kind](o);
+    o.scale.setScalar(size);
+    return { o, i, turn: i / list.length * Math.PI * 2, wide: i % 2 ? 0.86 : 1 };
+  });
+  // near: 1 when the set has arrived, 0 while its parts are still scattered
+  return (time, near, half) => {
+    const reach = Math.min(half, 4.1);
+    floor.scale.setScalar(reach * (0.5 + near * 0.5));
+    floor.rotation.z = time * 0.08 + scrollY * 0.0009;
+    floor.material.opacity = near;
+    for (const { o, i, turn, wide } of things) {
+      const a = turn + time * 0.2 + scrollY * 0.0016 + (1 - near) * 1.6;
+      // A tilted ring: low in front of the set, high behind it
+      const far = 1 + (1 - near) * 0.5;
+      o.position.set(Math.cos(a) * (reach - 0.45) * wide * far, tall * 0.5 - Math.sin(a) * tall * 0.37 * wide * far, Math.sin(a) * 2.1 - 0.5 - (1 - near) * 5);
+      o.rotation.set(time * 0.25 + i, time * 0.35 + scrollY * 0.003 + i * 2, i);
+    }
+  };
+}
+
 /* ---------- Stage ---------- */
 function start() {
   const canvas = document.createElement('canvas');
@@ -445,7 +506,7 @@ function start() {
     const set = SETS[el.dataset.scene];
     const g = group(world);
     set.build(g);
-    return { el, set, g, shown: calm ? 1 : 0 };
+    return { el, set, g, shown: calm ? 1 : 0, section: el.closest('section'), around: surround(g, el.dataset.scene, set.tall) };
   });
   const me = buildCharacter();
   world.add(me.root);
@@ -503,8 +564,27 @@ function start() {
     return { r, unit, x: r.left + r.width / 2 - W / 2, y: H / 2 - r.bottom + unit * 0.12 };
   }
   function stand(spot, p) {
-    const [x, y, z] = spot.set.at;
-    return { x: p.x + x * p.unit, y: p.y + y * p.unit, z: z * p.unit, s: p.unit * spot.set.size };
+    // His place in the set, carried along as the set turns and travels
+    at.fromArray(spot.set.at).multiplyScalar(p.unit).applyEuler(spot.g.rotation).add(spot.g.position);
+    return { x: at.x, y: at.y, z: at.z, s: p.unit * spot.set.size };
+  }
+  const at = new THREE.Vector3();
+  const lean = { x: 0, y: 0 };
+  const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
+  // Scrolling moves the camera: a set arrives from the distance, turns while it is on stage, and recedes as it leaves
+  function travel(spot, p, grow) {
+    const g = spot.g;
+    const off = ((p.r.top + p.r.bottom) / 2 - H / 2) / H;
+    const arriving = calm ? 0 : smooth(off, 0.14, 0.95), leaving = calm ? 0 : smooth(-off, 0.14, 0.95);
+    const s = spot.section.getBoundingClientRect();
+    const through = calm ? 0 : clamp((H / 2 - s.top) / s.height, 0, 1) - 0.5;
+    spot.near = Math.min(grow, 1 - Math.max(arriving, leaving));
+    const z = -(1 - spot.near) * camera.position.z * 1.1;
+    // Keep it over its own column however far away it is
+    const k = (camera.position.z - z) / camera.position.z;
+    g.position.set(p.x * k, p.y * k, z);
+    g.scale.setScalar(p.unit);
+    g.rotation.set(0.05 + lean.y * 0.16 + arriving * 0.45 - leaving * 0.3, lean.x * 0.5 + through * 0.55 + (arriving - leaving) * 1.3 + (1 - grow) * 2.2, 0);
   }
 
   const drawBackdrop = backdrop();
@@ -513,6 +593,11 @@ function start() {
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!calm) time += dt;
+    if (!calm) {
+      const follow = 1 - Math.exp(-dt * 5);
+      lean.x += (pointer.x / W - 0.5 - lean.x) * follow;
+      lean.y += (pointer.y / H - 0.5 - lean.y) * follow;
+    }
     let best = null, nearest = Infinity, seen = false;
     for (const spot of spots) {
       const p = spot.p = place(spot);
@@ -521,26 +606,25 @@ function start() {
       seen ||= inView;
       const gap = Math.abs((p.r.top + p.r.bottom) / 2 - H / 2) - (spot === current ? 60 : 0);
       if (gap < nearest) { nearest = gap; best = spot; }
+      travel(spot, p, 1 - (1 - spot.shown) ** 3);
       if (!inView) continue;
-      if (spot.shown < 1 && p.r.top < H * 0.85) spot.shown = Math.min(1, spot.shown + dt * 1.6);
+      if (spot.shown < 1 && p.r.top < H * 0.85) spot.shown = Math.min(1, spot.shown + dt * 0.8);
       if (spot.shown === 1 && !spot.ready) {
         spot.ready = true;
         spinners.forEach(turn => { for (let p = turn; p; p = p.parent) if (p === spot.g) turn.userData.seen = true; });
       }
-      const grow = 1 - (1 - spot.shown) ** 3;
-      spot.g.position.set(p.x, p.y, 0);
-      spot.g.scale.setScalar(Math.max(p.unit * grow, 0.001));
-      spot.g.rotation.y = calm ? 0 : (pointer.x / W - 0.5) * 0.16;
+      spot.around(time, spot.near, p.r.width / 2 / p.unit);
+      spot.g.userData.open?.(spot.near);
       const ring = spot.g.userData.orbit;
       if (ring) ring.children.forEach(cube => {
-        const a = cube.userData.turn + time * 0.16;
-        cube.position.set(Math.cos(a) * 1.95, Math.sin(a) * 1.72 + 0.15, -0.75);
-        cube.rotation.set(0.12, Math.sin(a + 1) * 0.5, 0);
+        const a = cube.userData.turn + time * 0.24 + scrollY * 0.0016;
+        cube.position.set(Math.cos(a) * 1.95, 0.25 - Math.sin(a) * 1.5, Math.sin(a) * 1.7 - 0.15);
+        cube.rotation.set(0.12, time * 0.3 + a, 0);
       });
     }
     turnDevices(dt);
-    showroom?.(dt, pointer.x / W - 0.5);
-    drawBackdrop?.(time, pointer.x / W - 0.5);
+    showroom?.(dt, lean.x);
+    drawBackdrop?.(time, lean.x);
     for (const f of floaters) {
       f.obj.position.y = f.y + Math.sin(time * f.speed + f.phase) * f.amount;
       if (f.spin) f.obj.rotation.y = f.ry + time * f.spin;
@@ -559,7 +643,8 @@ function start() {
     me.root.position.set(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k, (from.z + (to.z - from.z) * k) + arc * 120);
     me.root.scale.setScalar(from.s + (to.s - from.s) * k);
     if (!flight) { me.root.position.set(to.x, to.y, to.z); me.root.scale.setScalar(to.s); }
-    me.root.rotation.z = -Math.sign(to.x - from.x) * arc * 0.3;
+    // One full turn on the way
+    me.root.rotation.set(current.g.rotation.x * k, current.g.rotation.y * k + (flight ? k * Math.PI * 2 : 0), -Math.sign(to.x - from.x) * arc * 0.3);
     me.root.visible = seen || flight > 0;
 
     // Pose
@@ -693,7 +778,7 @@ function backdrop() {
     camera.left = -W / 2; camera.right = W / 2; camera.top = H / 2; camera.bottom = -H / 2;
     camera.updateProjectionMatrix();
     const small = W < 700 ? 0.42 : W < 1200 ? 0.66 : 1;
-    things.forEach(t => t.g.scale.setScalar(t.size * small));
+    things.forEach(t => { t.g.userData.size = t.size * small; t.g.scale.setScalar(t.size * small); });
   }
   resize();
   addEventListener('resize', resize);
@@ -705,6 +790,8 @@ function backdrop() {
       // Solid objects stay in the margins, clear of the text, even if that puts part of them off screen
       let px = (x - 0.5) * W;
       if (Math.abs(x - 0.5) > 0.35) px = Math.sign(px) * Math.max(Math.abs(px), Math.min(W - 40, 1160) / 2 + g.scale.x * 0.62 + 18);
+      // Nearer and larger as they rise
+      g.scale.setScalar(g.userData.size * (calm ? 1 : 1.35 - Math.min(1, Math.max(0, at / H)) * 0.75));
       g.position.set(px + Math.sin(time * 0.4 + i * 2) * 8 - lean * 16 * (1 + pull), H / 2 - at, 0);
       g.rotation.set(Math.sin(time * 0.35 + i) * 0.4 + 0.2, Math.sin(time * 0.3 + i * 1.3) * 0.7, time * (i % 2 ? 0.12 : -0.12) + scrollY * 0.0012 * (i % 2 ? 1 : -1));
     }

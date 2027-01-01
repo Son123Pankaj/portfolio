@@ -117,7 +117,7 @@ h3 { font-family: Nunito, "Instrument Sans", sans-serif; font-size: 1.3rem; font
 [data-theme="dark"] .skill-row img:is([src*="express"], [src*="github"]) { filter: invert(1); }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; }
+.hero { z-index: 6; position: relative; isolation: isolate; }
 #particles { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem; align-items: center; padding-block: clamp(2.5rem, 4vw, 4rem) 2.5rem; }
 .role { min-height: 1.4em; margin-top: 1.1rem; font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: var(--accent); }
@@ -160,7 +160,7 @@ section:not(.hero) { padding-block: clamp(4.5rem, 8vw, 7rem); }
 
 .projects .wrap { width: min(1260px, 100% - 2.5rem); }
 .projects-grid { display: grid; grid-template-columns: 1.22fr 1fr; gap: 2.5rem; align-items: start; }
-.host.showcase { position: sticky; top: 5rem; display: block; margin: 0; }
+.host.showcase { z-index: 6; position: sticky; top: 5rem; display: block; margin: 0; }
 .showcase .scene { width: 100%; height: clamp(440px, 74vh, 600px); }
 .showcase .bubble { position: absolute; left: 0; bottom: 4rem; width: 215px; margin: 0; }
 .showcase .bubble::after { right: -8px; bottom: 30px; border-width: 1.5px 1.5px 0 0; }
@@ -172,12 +172,12 @@ section:not(.hero) { padding-block: clamp(4.5rem, 8vw, 7rem); }
 .projects article p { margin-top: .5rem; font-size: 1rem; }
 .projects article .stack { font-size: .92rem; }
 .projects article .link { display: inline-block; margin-top: .4rem; }
-.pic { padding: 1.1rem 1.1rem 0; background: linear-gradient(160deg, #ffb266, #ea580c); }
+.pic { overflow: hidden; border-radius: 18px 18px 0 0; padding: 1.1rem 1.1rem 0; background: linear-gradient(160deg, #ffb266, #ea580c); }
 .live article:nth-child(even) .pic, .works article:nth-child(odd) .pic { background: linear-gradient(160deg, #ffc94d, #f08a12); }
 .pic .shot { border: 0; border-radius: 10px 10px 0 0; }
 .pic .art { border-radius: 10px 10px 0 0; background: var(--tint); }
 .works article:last-child { display: grid; grid-template-columns: 1fr 1fr; grid-column: 1 / -1; align-items: center; }
-.works article:last-child .pic { align-self: stretch; display: grid; align-items: end; }
+.works article:last-child .pic { border-radius: 18px 0 0 18px; align-self: stretch; display: grid; align-items: end; }
 .shot { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 18px 36px -24px rgb(var(--shade) / .45); }
 .second { margin-top: clamp(4.5rem, 8vw, 6.5rem); }
 .art { display: block; width: 100%; height: auto; }
@@ -224,7 +224,7 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); }
 .host-about { flex: none; display: flex; align-items: flex-start; }
 .host-about { margin-top: -5rem; }
 .host-about .scene { width: 250px; height: 250px; }
-.on-screen { max-width: 32em; margin: .5rem auto 0; font-size: .95rem; text-align: center; }
+.on-screen { position: relative; z-index: 6; max-width: 32em; margin: 1.75rem auto 0; font-size: .95rem; text-align: center; }
 .host-home .bubble { position: absolute; left: 0; top: -1rem; }
 .host-experience .bubble, .host-skills .bubble { margin: 1.5rem 0 .5rem; }
 .host-contact { display: flex; align-items: flex-start; margin-top: 1.5rem; }
@@ -241,6 +241,7 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); }
 .side-grid .jobs > li { grid-template-columns: 1fr; gap: .75rem; }
 .side-grid .skill-row { grid-template-columns: 1fr; margin-top: 1.75rem; gap: .75rem; }
 .side-grid .skill-row ul { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 1001px) { .side-grid { align-items: start; } .side { position: sticky; top: 5.5rem; } }
 .filters { flex-wrap: wrap; margin-top: 1.25rem; margin-left: -.1rem; gap: .5rem; }
 .filters button { border: 1.5px solid var(--rule); color: var(--ink); }
 .filters button[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--white); }
@@ -293,6 +294,7 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); }
 @media (max-width: 640px) {
   .live, .works { grid-template-columns: 1fr; }
   .works article:last-child { display: block; }
+  .works article:last-child .pic { border-radius: 18px 18px 0 0; }
   .showcase .bubble { width: 175px; bottom: 2.5rem; }
   .jobs > li { grid-template-columns: 1fr; }
   .jobs > li { gap: .9rem; }
@@ -316,7 +318,6 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background .2s, border-color .2s, translate .2s; }
   .btn:hover { translate: 0 -1px; }
-  .shot { transition: transform .25s ease-out; }
   .shot img { transition: scale .5s var(--ease); }
   .shot:hover img { scale: 1.03; }
   .bounce .w { display: inline-block; white-space: nowrap; }
@@ -333,6 +334,19 @@ footer { padding-block: 1.75rem; border-top: 1px solid var(--line); }
   @keyframes drift { to { transform: translate(-7vmax, 6vmax); } }
   .js .reveal { opacity: 0; translate: -90px 0; }
   .js .reveal.in { opacity: 1; translate: 0 0; transition: opacity .6s var(--d, 0ms), translate .85s var(--d, 0ms) var(--ease); }
+  .js .reveal.card3d.in { transition: opacity .6s var(--d, 0ms), translate .85s var(--d, 0ms) var(--ease), transform .3s ease-out; }
+  .card3d { --p: calc(var(--far, 0) * 1); transform: perspective(1000px) translateY(calc(var(--p) * 60px)) rotateX(calc(var(--p) * 34deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)) scale(calc(1 - var(--p) * .08)); }
+  .projects article.card3d { overflow: visible; transform-style: preserve-3d; }
+  .projects article > *, .projects article > div > :is(h3, p) { transition: transform .3s ease-out; }
+  .projects article > div:not(.pic) { transform-style: preserve-3d; }
+  @media (hover: hover) and (pointer: fine) {
+    .projects article:hover > .pic { transform: translateZ(18px); }
+    .projects article:hover > div > h3 { transform: translateZ(46px); }
+    .projects article:hover > div > p { transform: translateZ(28px); }
+    .skill-row li { transform-style: preserve-3d; }
+    .skill-row li img { transition: transform .3s ease-out; }
+    .skill-row li:hover img { transform: translateZ(40px) scale(1.15); }
+  }
   .js .host .bubble { opacity: 0; scale: .85; transform-origin: 80% 100%; }
   .js .host.on .bubble { opacity: 1; scale: 1; transition: opacity .3s .5s, scale .4s .5s var(--ease); }
   .head { transform-box: fill-box; transform-origin: 50% 100%; animation: nod 5s ease-in-out infinite; }

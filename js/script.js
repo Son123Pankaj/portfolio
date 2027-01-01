@@ -183,16 +183,38 @@ if (!calm) {
     typed.classList.remove('typing');
   })();
 
+  // Cards swing up from the distance as they are scrolled to, then lean towards the pointer
+  const cards = all('.projects article, .skill-row li, .jobs > li, .demo, #contactForm').map(el => ({ el, top: 0, last: -1 }));
+  cards.forEach(({ el }) => el.classList.add('card3d'));
+  function swing() {
+    for (const card of cards) {
+      const far = Math.min(1, Math.max(0, (card.top - scrollY - innerHeight * 0.6) / (innerHeight * 0.4)));
+      if (far === card.last) continue;
+      card.last = far;
+      card.el.style.setProperty('--far', far.toFixed(3));
+    }
+  }
+  // Positions in the page, without the cards' own movement
+  function measure() {
+    for (const card of cards) {
+      card.top = 0;
+      for (let el = card.el; el; el = el.offsetParent) card.top += el.offsetTop;
+    }
+    swing();
+  }
+  new ResizeObserver(measure).observe(document.body);
+  window.addEventListener('scroll', swing, { passive: true });
+  window.addEventListener('resize', measure);
+
   if (finePointer) {
-    // Project screenshots tilt towards the pointer
-    all('.shot').forEach(card => {
+    all('.projects article, .skill-row li').forEach(card => {
+      const most = card.matches('li') ? 16 : 11;
       card.addEventListener('pointermove', e => {
         const b = card.getBoundingClientRect();
-        const x = (e.clientX - b.left) / b.width - 0.5;
-        const y = (e.clientY - b.top) / b.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+        card.style.setProperty('--ry', ((e.clientX - b.left) / b.width - 0.5) * most + 'deg');
+        card.style.setProperty('--rx', (0.5 - (e.clientY - b.top) / b.height) * most + 'deg');
       });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
     });
   }
 
