@@ -37,7 +37,7 @@ fields.forEach(field => {
   field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') checkField(field); });
 });
 
-// Web3Forms emails each message to me. Without a key, or if it can't be reached, the visitor's own email app opens instead.
+// Web3Forms emails each message to me. Without a key, or if it can't be reached, the visitor sends it from their own email.
 document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
@@ -63,9 +63,14 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
     fields.forEach(field => field.removeAttribute('aria-invalid'));
     note.textContent = "Message sent. Thank you, I'll reply by email.";
   } catch {
+    // Keep what they wrote and offer it ready to send: a mailto link alone does nothing on a computer with no email app
+    const to = 'pankaj.thapak2002@gmail.com';
+    const subject = encodeURIComponent(data.subject);
     const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
-    window.location.href = `mailto:pankaj.thapak2002@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${body}`;
-    note.textContent = "Your email app should open with the message, ready to send. You can also write to pankaj.thapak2002@gmail.com.";
+    const link = (text, href) => Object.assign(document.createElement('a'), { className: 'link', textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
+    const gmail = link('Send with Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`);
+    note.replaceChildren('Not sent yet. Your message is ready, so choose how to send it: ', gmail, ' or ', link('use your email app', `mailto:${to}?subject=${subject}&body=${body}`), '.');
+    gmail.focus();
   }
   button.disabled = false;
   button.textContent = 'Send message';
