@@ -37,7 +37,8 @@ fields.forEach(field => {
   field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') checkField(field); });
 });
 
-// Web3Forms emails each message to me. Without a key, or if it can't be reached, the visitor sends it from their own email.
+// Sending opens WhatsApp with every detail filled in; the visitor presses send there.
+// With a Web3Forms key in data-key, the same details are also emailed to me automatically.
 document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
@@ -47,33 +48,37 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
   if (wrong.length) { wrong[0].focus(); return; }
   const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
   if (data.botcheck) return;
-  button.disabled = true;
-  button.textContent = 'Sending…';
-  try {
-    if (!form.dataset.key) throw new Error('No access key');
-    const reply = await fetch(form.action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...data, access_key: form.dataset.key, subject: `Portfolio: ${data.subject}`, from_name: data.name }),
-      signal: AbortSignal.timeout(15000)
-    });
-    const result = await reply.json();
-    if (!reply.ok || !result.success) throw new Error(result.message);
+
+  const details = `Name: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.message}`;
+  const link = (text, href) => Object.assign(document.createElement('a'), { className: 'link', textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
+  const whatsapp = link('Open WhatsApp', `https://wa.me/918305006343?text=${encodeURIComponent(`New message from your portfolio\n\n${details}`)}`);
+  const gmail = link('send it with Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=pankaj.thapak2002@gmail.com&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(details)}`);
+  // Opened straight from the click, before any waiting, so browsers don't block it
+  whatsapp.click();
+
+  let emailed = false;
+  if (form.dataset.key) {
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const reply = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, access_key: form.dataset.key, subject: `Portfolio: ${data.subject}`, from_name: data.name }),
+        signal: AbortSignal.timeout(15000)
+      });
+      emailed = reply.ok && (await reply.json()).success;
+    } catch { /* WhatsApp and Gmail are still offered below */ }
+    button.disabled = false;
+    button.textContent = 'Send message';
+  }
+  if (emailed) {
     form.reset();
     fields.forEach(field => field.removeAttribute('aria-invalid'));
-    note.textContent = "Message sent. Thank you, I'll reply by email.";
-  } catch {
-    // Keep what they wrote and offer it ready to send: a mailto link alone does nothing on a computer with no email app
-    const to = 'pankaj.thapak2002@gmail.com';
-    const subject = encodeURIComponent(data.subject);
-    const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
-    const link = (text, href) => Object.assign(document.createElement('a'), { className: 'link', textContent: text, href, target: '_blank', rel: 'noopener noreferrer' });
-    const gmail = link('Send with Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`);
-    note.replaceChildren('Not sent yet. Your message is ready, so choose how to send it: ', gmail, ' or ', link('use your email app', `mailto:${to}?subject=${subject}&body=${body}`), '.');
-    gmail.focus();
+    note.replaceChildren("Message emailed. Thank you, I'll reply soon. You can also send it on WhatsApp: ", whatsapp, '.');
+  } else {
+    note.replaceChildren('Your message is ready in WhatsApp. Press send there to finish. If it did not open: ', whatsapp, ' or ', gmail, '.');
   }
-  button.disabled = false;
-  button.textContent = 'Send message';
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
